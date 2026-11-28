@@ -197,8 +197,19 @@ document.addEventListener('DOMContentLoaded', () => {
     refresh();
     savedAlert.classList.remove('d-none');
     // Kemas kini bilangan kumpulan pada senarai kiri
-    const link = document.querySelector(`#productNav a[href$="product=${data.product.id}"] span`);
-    if (link) link.textContent = KPAdmin.fmt(T.groupsCount, { count: res.data.groups.length });
+    const nav = document.getElementById('productNav');
+    let link = nav.querySelector(`a[href$="product=${data.product.id}"]`);
+    if (!link && res.data.groups.length) {
+      link = document.createElement('a');
+      link.href = 'variations.php?product=' + data.product.id;
+      link.className = 'nav-link active d-flex justify-content-between align-items-center';
+      link.setAttribute('aria-current', 'true');
+      link.append(document.createTextNode(data.product.name), document.createElement('span'));
+      link.lastChild.className = 'small fw-normal';
+      nav.querySelectorAll('.active').forEach((a) => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+      nav.append(link);
+    }
+    if (link) link.querySelector('span').textContent = KPAdmin.fmt(T.groupsCount, { count: res.data.groups.length });
   });
 
   window.addEventListener('beforeunload', (ev) => {

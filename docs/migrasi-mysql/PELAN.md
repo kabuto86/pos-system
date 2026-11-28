@@ -1237,7 +1237,7 @@ claude-learn1/
 ├── vendor/bootstrap/
 └── database/       lihat 15.2
     ├── migrate.php          pelari CLI — up · status · seed · fresh · dump
-    ├── migrations/          001_platform.sql … 008_receipt_print.sql
+    ├── migrations/          001_platform.sql … 009_catalog_admin.sql
     ├── seeds/core/          wajib di semua persekitaran (modul, bahasa)
     ├── seeds/demo/          data demo — dev sahaja (pelan, vendor, produk)
     └── schema.sql           JANA oleh `migrate.php dump` — rujukan, jangan sunting

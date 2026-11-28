@@ -4,9 +4,9 @@
 > satu-satunya sumber kebenaran tentang di mana kerja terhenti.
 > Baca [PELAN.md](PELAN.md) untuk keputusan reka bentuk.
 
-**Status keseluruhan:** Session 1A & 1B siap · Session 2 sedang berjalan · Fasa 1 hingga 5 siap
-**Fasa terakhir siap:** Fasa 5 — Resit termal (28 Nov 2026)
-**Fasa seterusnya:** Fasa 6 — Admin kedai: katalog (Session 2, mockup pusingan 3 sudah dipersetujui)
+**Status keseluruhan:** Session 1A, 1B & 2 siap · Fasa 1 hingga 6 siap
+**Fasa terakhir siap:** Fasa 6 — Admin kedai: katalog (28 Nov 2026)
+**Fasa seterusnya:** Fasa 7 — Meja, jenis pesanan & pesanan terbuka (Session 3 — **mockup skrin Session 3 perlu dibina & dipersetujui Sufi dahulu**)
 
 ### Semakan kesediaan — 26 Ogos 2026 (mesin pejabat)
 
@@ -601,21 +601,78 @@ dijangka.
 > - Sufi masih perlu mengesahkan sekali dengan pencetak sebenar (`docs/receipt-printer-setup.md`).
 
 ### Fasa 6 — Admin kedai: katalog
-- [ ] Rangka `admin/` — login, sidebar, semak peranan **dan vendor** pada
+- [x] Rangka `admin/` — login, sidebar, semak peranan **dan vendor** pada
       setiap halaman
-- [ ] `admin/index.php` — dashboard (jualan hari ini, transaksi, top produk,
+- [x] `admin/index.php` — dashboard (jualan hari ini, transaksi, top produk,
       stok rendah) — **vendor semasa sahaja**
-- [ ] `admin/products.php` — CRUD + gambar + barcode/SKU +
+- [x] `admin/products.php` — CRUD + gambar + barcode/SKU +
       **harga kos, unit, stok minimum, dikecualikan cukai**
-- [ ] **Import CSV pukal** (`ImportProductsCsvJob`) — kedai runcit dengan
+- [x] **Import CSV pukal** (`ImportProductsCsvJob`) — kedai runcit dengan
       2,000 barang tidak mungkin taip satu per satu melalui borang
-- [ ] Amaran stok rendah pada dashboard guna `min_stock` (bukan nombor tetap)
-- [ ] `admin/categories.php`
-- [ ] `admin/variations.php` — pindah editor dari js/admin.js jadi halaman penuh
-- [ ] `assets/img/product-default.png` + `uploads/.htaccess`
-- [ ] Muat naik ke `uploads/products/{vendor_id}/`
-- [ ] Sahkan: gambar muncul di skrin juruwang, jatuh balik ke emoji berfungsi
-- [ ] Sahkan: admin KEDAI01 tidak nampak produk KEDAI02 walaupun taip id terus
+- [x] Amaran stok rendah pada dashboard guna `min_stock` (bukan nombor tetap)
+- [x] `admin/categories.php`
+- [x] `admin/variations.php` — pindah editor dari js/admin.js jadi halaman penuh
+- [x] `assets/img/product-default.png` + `uploads/.htaccess`
+- [x] Muat naik ke `uploads/products/{vendor_id}/`
+- [x] Sahkan: gambar muncul di skrin juruwang, jatuh balik ke emoji berfungsi
+- [x] Sahkan: admin KEDAI01 tidak nampak produk KEDAI02 walaupun taip id terus
+
+> **Hasil Fasa 6 (28 Nov 2026).** MariaDB 10.11 + PHP 8.3 (`PHP_CLI_SERVER_WORKERS=4`).
+> curl: **178 semakan lulus, 0 gagal** — `tests/phase6/run.sh` (produk, gambar, kategori,
+> variasi, peranan 81 · import CSV 38 · kebocoran 59). Playwright `tests/phase6/browser.js`:
+> **52 lulus** — dashboard stok rendah ikut `min_stock`, senarai + tapisan, tambah produk:
+> barcode berulang → mesej pada medan ("Barcode ini sudah digunakan oleh Kerepek."), betulkan →
+> simpan + gambar dimuat naik selepas simpan, kategori (nama berulang, susun dengan butang
+> papan kekunci, padam kosong sahaja), variasi (beza negatif, julat harga, kod `gred_b`
+> dikunci walaupun label diubah), import CSV (Semak → langkau/kemas kini → Import → Siap),
+> skrin juruwang Bangi: jubin **gambar** (Burger), **emoji** (Kerepek), **gambar lalai**
+> (Donut tanpa ikon); tiada atribut `style`, tiada ralat konsol.
+> Regresi: Fasa 2 **98/98**, Fasa 3 **135/135** + pelayar **29/29**, Fasa 4 **70/70** + pelayar
+> **55/55**, Fasa 5 **106/106** + pelayar **49/49** (`fresh --demo` antara suite).
+> Kebocoran KEDAI01 ⇄ KEDAI02 (dua arah): produk, sunting, arkib, gambar, variasi, kategori
+> (sunting/padam/susun), kategori vendor lain pada produk → **404/422**, halaman sunting →
+> **404 "Produk tidak dijumpai" sama bait demi bait** dengan id tidak wujud, tiada nama produk;
+> muat naik gambar ke id vendor lain tidak meninggalkan fail; id kumpulan variasi vendor lain
+> dalam muatan → 422 tanpa perubahan; `vendor_id` dalam badan/URL diabaikan; `outlet_id`
+> vendor lain dalam `outlets[]` → 422. **Import CSV**: kedai stok vendor lain → 404; barcode
+> Burger (sama dalam dua vendor) hanya mengemas kini Burger KEDAI01; nama kategori sama
+> dengan KEDAI02 → kategori baharu KEDAI01; tiada pergerakan stok di kedai KEDAI02.
+>
+> **Fail baharu:** `admin/` boot · index (dashboard) · devices (dipindah dari index) · products ·
+> product-edit · products-import · categories · variations · `js/` common · products ·
+> product-edit · products-import · categories · variations. `api/admin/` products · product ·
+> product-save · product-archive · product-image · products-import · categories ·
+> category-save · category-delete · category-reorder · variations · variations-save.
+> `jobs/Product/` ListCatalog · GetProduct · SaveProduct · DeleteProduct (arkib) ·
+> UploadProductImage · ProductImage · ImportProductsCsv · LowStock · ListCategories ·
+> SaveCategory · DeleteCategory · ReorderCategories. `jobs/Variation/` GetVariations ·
+> SaveVariations · VariationCode. `jobs/Report/DashboardJob`. `core/Uploader.php`,
+> `Partial::adminStart/adminEnd/productMissing`, `qty()` dalam `View.php`.
+> `assets/img/product-default.png`, `uploads/.htaccess`, migrasi `009_catalog_admin.sql`
+> (`stock_movements.type` + `import`; 39 jadual kekal), seed `core/004_translations_catalog.php`.
+> Diubah: `ListProductsJob` + `CalculateCartJob` (kategori tidak aktif tidak dijual),
+> `cashier/js/pos.js` (gambar lalai), `css/theme.css` (`kp-delta-down`, `kp-dropzone-*`,
+> `kp-sortable-ghost`).
+>
+> **Yang perlu diketahui Fasa 7 dan seterusnya:**
+> - Halaman admin baharu: `require __DIR__ . '/boot.php'` (beri `$user`, `$vendor`, `$outlet`
+>   disahkan) → `View::head()` → `Partial::adminStart($user, $vendor, $outlet, 'kunci')` →
+>   kandungan → `Partial::adminEnd(); View::foot([...])`. Tambah pautan sidebar dalam
+>   `Partial::adminStart` **hanya bila halaman wujud** (Meja — Fasa 7, Stok/Transaksi — Fasa 11,
+>   Laporan — Fasa 12, Tetapan — Fasa 13, Promosi — Fasa 10).
+> - Muat naik: `Uploader::check($file, $max, $field)` untuk fail lain (CSV guna ini);
+>   `KPAdmin.upload(url, FormData)` di JS (CSRF dalam pengepala).
+> - Ralat medan: job buang `JobException(…, 422, ['medan' => mesej])`; JS
+>   `KPAdmin.showErrors(root, fields)` mencari `[data-field]` + `[data-error-for]`.
+> - **Fasa 11:** pautan "Terima stok" & pelarasan belum ada — borang produk hanya papar stok.
+>   `stock_movements.type = 'import'` dari CSV; stok awal borang = `adjustment` nota "Stok awal".
+>   Sejarah stok perlu memaparkan kedua-duanya.
+> - **Fasa 12:** `DashboardJob` sudah kira jualan bersih (pemulangan ditolak, BATAL diabaikan) per
+>   kedai; laporan boleh guna corak SQL yang sama. Pautan "Laporan penuh" belum dipapar.
+> - **Fasa 13:** UI tetapan belum ada; produk "Dijual di kedai ini" & harga tindih sudah boleh
+>   diurus per kedai dari borang produk.
+> - `js/admin.js` + `index.html` lama (editor modal) **tidak lagi dirujuk** oleh sistem baharu;
+>   dibiarkan sehingga pembersihan (Fasa 19) kerana `index.html` masih fail rujukan asal.
 
 **Hujung Session 2: kedai runcit boleh guna sistem ini sepenuhnya.**
 
@@ -1096,3 +1153,16 @@ dari rumah.**
 | 28 Nov 2026 | Nama produk emoji sahaja → "Barang" pada kertas; variasi/nota emoji sahaja → tiada baris | Baris item tetap perlu nama; baris sub kosong membazir kertas |
 | 28 Nov 2026 | Baris "Caj perkhidmatan" dipapar untuk dine-in walaupun 0.00 (ikut mockup 80mm); baris Diskaun hanya jika > 0 (mockup "-0.00" tidak diikut) | "Diskaun -0.00" tiada makna kepada pelanggan |
 | 28 Nov 2026 | Teks VOID → BATAL juga pada sejarah & laporan syif (`history.void`, `shift.voids`, `transaction.void`); Inggeris kekal VOID | Keputusan Sufi pusingan 3 meliputi teks paparan, bukan resit sahaja |
+| 28 Nov 2026 | Fasa 6: `admin/index.php` jadi dashboard; peranti & kunci PIN dipindah ke `admin/devices.php` ("Kaunter & peranti"). Sidebar hanya papar halaman yang sudah wujud | Mockup admin: index = ringkasan hari ini. Pautan mati (Laporan, Stok …) mengelirukan |
+| 28 Nov 2026 | "Nyahaktif & arkib" = `is_active = 0`, produk **tidak dipadam** (`DeleteProductJob`) | `transaction_items`, `stock_movements` merujuk produk; laporan lama mesti kekal |
+| 28 Nov 2026 | Stok rendah = `stok <= 0` **atau** (`min_stock > 0` dan `stok <= min_stock`); satu syarat dikongsi senarai & dashboard (`LowStockJob::CONDITION`) | Sama dengan paras = perlu tambah; produk habis sentiasa diberi amaran walaupun min 0 |
+| 28 Nov 2026 | Stok produk sedia ada **tidak** boleh ditaip di borang (input diabaikan pelayan); produk baharu boleh diberi stok awal per kedai → `stock_movements` `adjustment` nota "Stok awal" | Mockup: stok diubah melalui Terima stok/pelarasan (Fasa 11) supaya setiap perubahan ada rekod |
+| 28 Nov 2026 | Kategori tidak aktif → produknya ditapis dari `ListProductsJob` & `CalculateCartJob` (tidak boleh diimbas/dijual) | Teks mockup kategori: "tidak boleh dijual sehingga diaktifkan semula" |
+| 28 Nov 2026 | Import CSV tanpa keadaan pelayan: fail sama dihantar semula untuk Import bersama `checksum` SHA-256 pratonton; checksum lain → 409 | Tiada fail sementara/sesi besar; mustahil mengimport fail berbeza daripada yang disemak |
+| 28 Nov 2026 | Import: lajur `cukai` ya/tidak (kosong = ya = bercukai); lajur Inggeris & pemisah `;` diterima; BOM & CSV Windows-1252 ditukar; had 2MB / 5,000 baris; barcode atau SKU berulang dalam fail → semua baris terlibat ditolak; barcode milik produk A tetapi SKU milik B → ralat; produk sama disasar dua baris → baris kedua ralat; barcode/SKU produk sedia ada **tidak** diubah | Ikut mockup (ralat "Y", "RM3,50", baris 87 ⇄ 211); hanya nama, harga & kos dikemas kini (keputusan Sufi) |
+| 28 Nov 2026 | `stock_movements.type` tambah `import` (migrasi 009, tiada jadual baharu) | Mockup: "Direkod sebagai pergerakan stok jenis import" |
+| 28 Nov 2026 | Kod variasi: slug label huruf kecil `_` (cth. "Gred B" → `gred_b`), label sama → `_2`; label emoji sahaja → `pilihan`/`kumpulan`; kod sedia ada tidak pernah berubah. Pilihan/kumpulan dibuang = dipadam (resit menyimpan salinan label) | Keputusan Sufi: dijana & dikunci; mockup "a"/"10" hanyalah contoh |
+| 28 Nov 2026 | Produk/variasi vendor lain melalui URL → HTTP 404 + halaman "Produk tidak dijumpai" yang sama dengan id tiada; API → 404 `error.not_found`; id kumpulan/pilihan asing dalam muatan → 422 | Mockup product-missing; tiada beza yang membocorkan kewujudan |
+| 28 Nov 2026 | Barcode berulang: semakan awal menamakan produk pemilik (teks, bukan pautan); perlumbaan → 1062 ditukar "sudah digunakan oleh produk lain" | Nota Fasa 4; `JobException` hanya membawa mesej medan teks |
+| 28 Nov 2026 | Gambar produk baharu dimuat naik selepas produk disimpan (pratonton tempatan dahulu); gambar diganti/dibuang → fail lama dipadam; `.htaccess` uploads menyekat PHP/HTML/SVG | Muat naik perlu id produk yang disahkan milik vendor sebelum fail ditulis |
+| 28 Nov 2026 | Bar dashboard: lebar bar "paling laku" dibundar ke kelas `w-25/50/75/100`; carta jam SVG guna atribut `x/y/height` | Peraturan tiada inline CSS |
