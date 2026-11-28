@@ -1,6 +1,6 @@
 -- KedaiPOS: skema pangkalan data (40 jadual)
 -- DIJANA oleh `php database/migrate.php dump`. Jangan sunting.
--- Sumber kebenaran: database/migrations/. Migrasi terakhir: 007_operations
+-- Sumber kebenaran: database/migrations/. Migrasi terakhir: 008_receipt_print
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -578,6 +578,8 @@ CREATE TABLE `transactions` (
   `void_reason` varchar(255) DEFAULT NULL,
   `voided_at` datetime DEFAULT NULL,
   `voided_by` int(10) unsigned DEFAULT NULL,
+  `print_count` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `printed_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_transactions_outlet_receipt` (`outlet_id`,`receipt_no`),
@@ -618,6 +620,7 @@ CREATE TABLE `transaction_items` (
   `qty` decimal(10,2) NOT NULL,
   `line_total` decimal(10,2) NOT NULL,
   `variant_label` varchar(255) DEFAULT NULL,
+  `is_tax_exempt` tinyint(1) NOT NULL DEFAULT 0,
   `refunded_qty` decimal(10,2) NOT NULL DEFAULT 0.00,
   PRIMARY KEY (`id`),
   KEY `idx_transaction_items_vendor_txn` (`vendor_id`,`transaction_id`),

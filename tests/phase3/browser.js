@@ -36,7 +36,8 @@ const check = (name, actual, expected) => {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.addInitScript(() => { window.print = () => { window.__printed = (window.__printed || 0) + 1; }; });
+  // Fasa 5: print() dipanggil dalam iframe cetak -> kira pada tetingkap atas
+  await page.addInitScript(() => { window.print = () => { window.top.__printed = (window.top.__printed || 0) + 1; }; });
 
   console.log('== Log masuk admin & daftar peranti');
   await page.goto(BASE + '/auth/login.php');
@@ -132,8 +133,9 @@ const check = (name, actual, expected) => {
   check('resit papar baki', await page.textContent('#doneChange'), 'RM 6.69');
   await page.screenshot({ path: SHOTS + '/05-resit.png' });
   await page.click('#printReceipt');
+  await page.waitForFunction(() => window.__printed === 1, null, { timeout: 5000 }).catch(() => {});
   check('cetak resit memanggil window.print', await page.evaluate(() => window.__printed), 1);
-  check('kawasan cetak berisi resit', await page.locator('#printArea .kp-receipt').count(), 1);
+  check('resit dicetak dari print/receipt.php dalam iframe (Fasa 5)', (await page.getAttribute('#printFrame', 'src') || '').includes('print/receipt.php'), true);
   await page.click('#newSale');
   await page.waitForSelector('#doneModal', { state: 'hidden' });
   check('troli dikosongkan', await page.locator('.kp-ticket-line').count(), 0);
@@ -157,6 +159,7 @@ const check = (name, actual, expected) => {
   check('pratonton resit', await page.textContent('#previewTitle'), receiptNo);
   await page.screenshot({ path: SHOTS + '/06-sejarah.png' });
   await page.click('#reprint');
+  await page.waitForFunction(() => window.__printed === 1, null, { timeout: 5000 }).catch(() => {});
   check('cetak semula', await page.evaluate(() => window.__printed), 1);
 
   console.log('== Elemen dengan atribut style (tiada inline CSS dari kod kita)');

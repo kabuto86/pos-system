@@ -18,6 +18,7 @@ $text = [
     'empty'     => t('history.empty'),
     'select'    => t('history.select'),
     'preview'   => t('history.preview'),
+    'print_failed' => t('receipt.print_failed'),
 ];
 
 View::head(t('history.title'), '..', ['css/receipt.css']);
@@ -86,6 +87,5 @@ View::head(t('history.title'), '..', ['css/receipt.css']);
   </div>
 </div>
 
-<div class="d-none d-print-block" id="printArea"></div>
 <script type="application/json" id="historyText"><?= json_encode($text, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
-<?php View::foot(['js/receipt.js', 'js/history.js']);
+<?php View::foot(['js/receipt.js', 'js/print.js', 'js/history.js']);

@@ -251,27 +251,3 @@
   }
 }
 
-/* ===== CETAK — hanya resit dicetak ===== */
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #receiptContent,
-  #receiptContent * {
-    visibility: visible;
-  }
-  #receiptContent {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-  }
-  .modal {
-    position: absolute !important;
-    display: block !important;
-  }
-  .modal-backdrop,
-  .modal-footer {
-    display: none !important;
-  }
-}
