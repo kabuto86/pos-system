@@ -4,8 +4,14 @@
 
 class View
 {
-    public static function head(string $title, string $root = '..'): void
+    // $styles: lembaran gaya tambahan projek (cth. css/receipt.css), relatif kepada $root.
+    public static function head(string $title, string $root = '..', array $styles = [], string $bodyClass = ''): void
     {
+        $extra = '';
+        foreach ($styles as $href) {
+            $extra .= '<link rel="stylesheet" href="' . e($root . '/' . $href) . "\">\n";
+        }
+        $bodyAttr = $bodyClass === '' ? '' : ' class="' . e($bodyClass) . '"';
         $lang = e(Lang::current());
         $title = e($title);
         $csrf = e(Csrf::token());
@@ -21,8 +27,8 @@ class View
 <link rel="stylesheet" href="{$root}/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="{$root}/vendor/fontawesome/css/all.min.css">
 <link rel="stylesheet" href="{$root}/css/theme.css">
-</head>
-<body data-network-error="{$network}">
+{$extra}</head>
+<body{$bodyAttr} data-network-error="{$network}">
 
 HTML;
     }

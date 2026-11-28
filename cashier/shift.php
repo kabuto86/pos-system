@@ -11,7 +11,7 @@ $money = fn ($v) => number_format((float) $v, 2, '.', ',');
 $denoms = [100, 50, 20, 10, 5, 1];
 
 View::head($shift ? t('shift.close') : t('shift.open'));
-Partial::cashierTopbar($user);
+Partial::cashierTopbar($user, $shift);
 ?>
 <main class="container py-4 py-lg-5">
   <div class="alert alert-danger small py-2 d-none" role="alert" id="shiftError"><span data-alert-text></span></div>

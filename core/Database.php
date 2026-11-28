@@ -42,6 +42,27 @@ class Database
         return self::$pdo;
     }
 
+    // DB transaction sebenar (PELAN.md 14.2). Boleh bersarang: job yang
+    // dipanggil dari dalam transaksi job lain menyertai transaksi luar itu,
+    // jadi CreateTransactionJob kekal atomik sama ada dipanggil sendiri
+    // (Fasa 9) atau sebagai sebahagian jualan kaunter (Fasa 3).
+    public static function transaction(callable $work): mixed
+    {
+        $db = self::connection();
+        if ($db->inTransaction()) {
+            return $work($db);
+        }
+        $db->beginTransaction();
+        try {
+            $result = $work($db);
+            $db->commit();
+            return $result;
+        } catch (Throwable $e) {
+            $db->rollBack();
+            throw $e;
+        }
+    }
+
     // 'local' membenarkan arahan yang memadam data (migrate.php fresh, seed demo).
     public static function env(): string
     {
