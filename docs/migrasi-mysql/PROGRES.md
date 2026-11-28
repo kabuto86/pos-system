@@ -4,9 +4,9 @@
 > satu-satunya sumber kebenaran tentang di mana kerja terhenti.
 > Baca [PELAN.md](PELAN.md) untuk keputusan reka bentuk.
 
-**Status keseluruhan:** Session 1A sedang berjalan · Fasa 1 siap
-**Fasa terakhir siap:** Fasa 1 — skema 39 jadual, pelari migrasi, seed teras & demo (17 Nov 2026)
-**Fasa seterusnya:** Fasa 2 — auth, vendor, peranan, kaunter & syif
+**Status keseluruhan:** Session 1A siap · Fasa 1 dan 2 siap
+**Fasa terakhir siap:** Fasa 2 — auth, vendor, peranan, kaunter & syif (28 Nov 2026)
+**Fasa seterusnya:** Fasa 3 — POS kaunter (jualan penuh)
 
 ### Semakan kesediaan — 26 Ogos 2026 (mesin pejabat)
 
@@ -185,43 +185,76 @@ HTML statik dalam `mockup/`, Bootstrap sahaja, data palsu. Buka di
 > Baca PELAN.md bahagian 4 habis dulu — log masuk guna **e-mel sahaja**
 > (unik global), dan hashing guna **Argon2id 19456/2/1**, bukan lalai PHP.
 
-- [ ] `core/Auth.php` — sesi menyimpan `vendor_id`, `user_id`, `role`,
+- [x] `core/Auth.php` — sesi menyimpan `vendor_id`, `user_id`, `role`,
       `language`; `vendor_id` diperoleh dari baris pengguna, bukan borang
-- [ ] `core/Csrf.php`
-- [ ] `core/Module.php` — `enabled()` dan `require()` (PELAN.md 9.4).
+- [x] `core/Csrf.php`
+- [x] `core/Module.php` — `enabled()` dan `require()` (PELAN.md 9.4).
       Wujud sekarang supaya setiap fasa modul selepas ini memanggilnya
-- [ ] Sahkan: KEDAI01 (Asas) panggil endpoint bermodul → **403**;
+- [x] Sahkan: KEDAI01 (Asas) panggil endpoint bermodul → **403**;
       KEDAI02 (Pro) → berjaya
-- [ ] `jobs/Auth/LoginJob.php` — **e-mel + kata laluan** (admin/tauke sahaja)
-- [ ] `jobs/Auth/PinLoginJob.php` — **nama + PIN** untuk juruwang & waiter
-- [ ] `jobs/Auth/RegisterDeviceJob.php`, `RevokeDeviceJob.php` — peranti
+- [x] `jobs/Auth/LoginJob.php` — **e-mel + kata laluan** (admin/tauke sahaja)
+- [x] `jobs/Auth/PinLoginJob.php` — **nama + PIN** untuk juruwang & waiter
+- [x] `jobs/Auth/RegisterDeviceJob.php`, `RevokeDeviceJob.php` — peranti
       diikat ke satu kedai, token dalam cookie jangka panjang
-- [ ] `jobs/Outlet/ValidateOutletJob.php` — sahkan `outlet_id` milik vendor
-- [ ] Pemilih kedai selepas log masuk (hanya jika vendor ada >1 kedai)
-- [ ] Argon2id `memory_cost 19456`, `time_cost 2`, `threads 1` (PELAN.md 4.4)
-- [ ] `password_needs_rehash()` pada setiap log masuk berjaya
-- [ ] `jobs/Auth/ThrottleJob.php` — kunci 15 minit selepas 5 cubaan gagal,
+- [x] `jobs/Outlet/ValidateOutletJob.php` — sahkan `outlet_id` milik vendor
+- [x] Pemilih kedai selepas log masuk (hanya jika vendor ada >1 kedai)
+- [x] Argon2id `memory_cost 19456`, `time_cost 2`, `threads 1` (PELAN.md 4.4)
+- [x] `password_needs_rehash()` pada setiap log masuk berjaya
+- [x] `jobs/Auth/ThrottleJob.php` — kunci 15 minit selepas 5 cubaan gagal,
       rekod setiap cubaan + IP dalam `login_attempts`
-- [ ] `jobs/Auth/CheckSubscriptionJob.php` — vendor suspended/cancelled ditolak
-- [ ] **Empat peranan**: superadmin, admin, cashier, waiter
-- [ ] `jobs/Terminal/…` (jenis cashier/waiter), `jobs/Shift/…`
-- [ ] `cashier/login.php`, `cashier/shift.php`
-- [ ] Sahkan: hash yang dihasilkan bermula `$argon2id$` dan muat dalam
+- [x] `jobs/Auth/CheckSubscriptionJob.php` — vendor suspended/cancelled ditolak
+- [x] **Empat peranan**: superadmin, admin, cashier, waiter
+- [x] `jobs/Terminal/…` (jenis cashier/waiter), `jobs/Shift/…`
+- [x] `cashier/login.php`, `cashier/shift.php`
+- [x] Sahkan: hash yang dihasilkan bermula `$argon2id$` dan muat dalam
       VARCHAR(255)
-- [ ] Sahkan: e-mel tidak wujud dan kata laluan salah beri **mesej yang sama**
-- [ ] Sahkan: 6 cubaan gagal → akaun dikunci, cubaan ke-7 ditolak walaupun
+- [x] Sahkan: e-mel tidak wujud dan kata laluan salah beri **mesej yang sama**
+- [x] Sahkan: 6 cubaan gagal → akaun dikunci, cubaan ke-7 ditolak walaupun
       kata laluan betul
-- [ ] Sahkan: e-mel yang sama **tidak boleh** didaftarkan pada dua vendor
-- [ ] Sahkan: waiter **tanpa e-mel langsung** boleh log masuk dengan PIN
-- [ ] Sahkan: PIN **tidak berfungsi** pada peranti yang belum didaftarkan
-- [ ] Sahkan: PIN salah 3 kali → dikunci sehingga admin membukanya
-- [ ] Sahkan: PIN disimpan sebagai hash Argon2id, bukan teks biasa
-- [ ] Sahkan: admin membatalkan peranti dari jauh → peranti itu terus
+- [x] Sahkan: e-mel yang sama **tidak boleh** didaftarkan pada dua vendor
+- [x] Sahkan: waiter **tanpa e-mel langsung** boleh log masuk dengan PIN
+- [x] Sahkan: PIN **tidak berfungsi** pada peranti yang belum didaftarkan
+- [x] Sahkan: PIN salah 3 kali → dikunci sehingga admin membukanya
+- [x] Sahkan: PIN disimpan sebagai hash Argon2id, bukan teks biasa
+- [x] Sahkan: admin membatalkan peranti dari jauh → peranti itu terus
       hilang akses
-- [ ] Sahkan: `outlet_id` milik vendor lain dihantar → **ditolak**
-- [ ] Sahkan: vendor `suspended` → hanya admin masuk, dan hanya untuk lihat
+- [x] Sahkan: `outlet_id` milik vendor lain dihantar → **ditolak**
+- [x] Sahkan: vendor `suspended` → hanya admin masuk, dan hanya untuk lihat
       mesej langganan
-- [ ] Sahkan dengan curl: waiter panggil endpoint bayaran → **403**
+- [x] Sahkan dengan curl: waiter panggil endpoint bayaran → **403**
+
+> **Hasil Fasa 2 (28 Nov 2026).** Diuji pada MariaDB 10.11 + PHP 8.3 (`php -S`)
+> dengan curl: **98 semakan lulus, 0 gagal** — skrip dalam `tests/phase2/`
+> (`run.sh`; mengubah data demo, jalankan `fresh --demo` selepas itu). Aliran
+> pelayar penuh juga diuji dengan Playwright: log masuk → pilih kedai → daftar
+> peranti → PIN → buka syif → tutup syif dengan beza → log keluar.
+> Ujian kebocoran dua arah KEDAI01 ⇄ KEDAI02: kedai, peranti, kakitangan, syif,
+> kaedah bayaran — semua id vendor lain → **404**, tiada data.
+>
+> **Fail baharu:** `core/` Auth · Csrf · Module · Device · Api · View · Partial ·
+> JobException. `jobs/` Auth (Login, PinLogin, Throttle, CheckSubscription,
+> RegisterDevice, RevokeDevice, ResolveDevice, LoadSession, ListPinStaff,
+> TerminalRole) · Outlet (ListOutlets, ValidateOutlet) · Terminal (ListTerminals,
+> SaveTerminal) · Shift (Current, Open, Close, ShiftReport) · User
+> (ListLockedStaff, UnlockUser) · Payment (ListPaymentMethods) · Vendor (GetVendor).
+> `api/` auth · devices · staff · shift · cashier. Halaman: `auth/login.php`,
+> `auth/outlet.php`, `cashier/login.php`, `cashier/shift.php`, `admin/index.php`,
+> `admin/subscription.php`. Pintu masuk sementara (diganti fasa masing-masing):
+> `cashier/index.php` (Fasa 3), `waiter/index.php` (Fasa 8), `superadmin/index.php` (Fasa 14).
+>
+> **Yang perlu diketahui Fasa 3 dan seterusnya:**
+> - Corak `api/`: `Api::post()` (POST + CSRF) → `Auth::api([peranan])` →
+>   `Api::run(fn () => (new XJob(Auth::vendorId()))->handle(...))`. Job buang
+>   `JobException` (mesej sudah `t()`, kod HTTP) — `Api::run` menukarnya ke JSON.
+> - Sesi PIN: `Auth::outletId()` dan `Auth::terminalId()` datang dari peranti
+>   berdaftar, bukan input. `LoadSessionJob` sahkan semula setiap permintaan
+>   (pengguna aktif, langganan, peranti masih berdaftar).
+> - **Endpoint bayaran sebenar Fasa 3 mesti guna `Auth::api(['admin', 'cashier'])`**
+>   seperti `api/cashier/payment-methods.php` (contoh yang diuji: waiter → 403).
+> - JS: `js/api.js` (`KP.get` / `KP.post` hantar `X-CSRF-Token` dari `<meta>`).
+> - Tiada `LogoutJob` — log keluar tiada SQL, terus `Auth::logout()`.
+> - `SaveTerminalJob` sudah menguatkuasakan `max_terminals_per_outlet` (Asas = 2
+>   kaunter); peranti dapur tidak dikira. `PlanLimit.php` penuh kekal Fasa 15.
 
 ---
 
@@ -862,3 +895,9 @@ dari rumah.**
 | 17 Nov 2026 | `terminals` + `device_token_hash`, `registered_at`, `registered_by` | PELAN 4.3 menyebut token peranti dalam kuki tetapi skema tiada tempat menyimpannya. Hash SHA-256 sahaja disimpan, token mentah dalam kuki |
 | 17 Nov 2026 | `orders`: UNIQUE(outlet_id, business_day, order_no) ditambah | Nombor pesanan harian tidak boleh bertembung dalam satu kedai, sama seperti `takeaway_no` |
 | 27 Ogos 2026 | Kedai dibuka pertengahan kitaran diprorata | Jangkaan pelanggan, dan menghapuskan insentif menunggu awal bulan sebelum membuka kedai |
+| 28 Nov 2026 | Cubaan PIN direkod dalam `login_attempts.email` sebagai `pin#{user_id}` | Kakitangan PIN tiada e-mel; jadual tiada lajur `user_id`. Pengecam ini kekal boleh diaudit tanpa migrasi baharu |
+| 28 Nov 2026 | PIN dikunci dengan `locked_until = 9999-12-31 23:59:59` | Skema hanya ada satu `locked_until`. Tarikh jauh = "sehingga admin buka" (`UnlockUserJob`); kata laluan kekal 15 minit |
+| 28 Nov 2026 | E-mel yang **tidak wujud** juga "dikunci" selepas 5 cubaan (dikira dari `login_attempts`) | Kalau hanya akaun sebenar dikunci, mesej "dikunci" membocorkan e-mel mana berdaftar (4.5) |
+| 28 Nov 2026 | Mendaftar peranti **menamatkan sesi admin** pada pelayar itu | Peranti kongsi terus ke skrin PIN; sesi tauke tidak tertinggal pada kaunter |
+| 28 Nov 2026 | Peranti kaunter → peranan `cashier` sahaja, peranti waiter → `waiter` sahaja; peranti dapur tiada PIN | Senarai nama pada skrin PIN ringkas dan sekatan peranan jelas |
+

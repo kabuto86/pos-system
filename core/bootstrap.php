@@ -20,3 +20,4 @@ spl_autoload_register(function (string $class): void {
 });
 
 require_once APP_ROOT . '/core/Lang.php';
+require_once APP_ROOT . '/core/View.php';

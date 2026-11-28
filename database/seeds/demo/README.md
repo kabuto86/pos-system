@@ -57,5 +57,6 @@ boleh diuji dari awal.
   jualan dijana semula dengan benih rawak tetap, jadi angkanya sama.
 - `qr_token` meja dijana sekali sahaja. Seed semula tidak menukarnya, tetapi
   `fresh` memadam semua, jadi QR lama tidak sah lagi selepas `fresh`.
-- Peranti belum didaftarkan (`device_token_hash` kosong). Pendaftaran
-  dibina di Fasa 2.
+- Peranti belum didaftarkan selepas `fresh` (`device_token_hash` kosong).
+  Untuk menguji PIN: log masuk sebagai admin, buka **Daftar peranti**
+  (`auth/outlet.php`), pilih kaunter, kemudian pelayar itu terus ke skrin PIN.
