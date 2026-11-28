@@ -32,3 +32,9 @@
   body { background: #fff; }
   .kp-receipt-paper { box-shadow: none; }
 }
+
+/* Cetak dari skrin kaunter: hanya #printArea (d-print-block) kelihatan */
+@media print {
+  .modal-backdrop { display: none; }
+  .kp-receipt-paper { margin: 0; }
+}

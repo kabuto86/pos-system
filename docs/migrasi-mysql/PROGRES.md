@@ -4,9 +4,9 @@
 > satu-satunya sumber kebenaran tentang di mana kerja terhenti.
 > Baca [PELAN.md](PELAN.md) untuk keputusan reka bentuk.
 
-**Status keseluruhan:** Session 1A siap · Fasa 1 dan 2 siap
-**Fasa terakhir siap:** Fasa 2 — auth, vendor, peranan, kaunter & syif (28 Nov 2026)
-**Fasa seterusnya:** Fasa 3 — POS kaunter (jualan penuh)
+**Status keseluruhan:** Session 1A & 1B siap · Fasa 1 hingga 3 siap
+**Fasa terakhir siap:** Fasa 3 — POS kaunter, jualan penuh (28 Nov 2026)
+**Fasa seterusnya:** Fasa 4 — Barcode & carian (Session 2 — **mockup Session 2 perlu dipersetujui dahulu**)
 
 ### Semakan kesediaan — 26 Ogos 2026 (mesin pejabat)
 
@@ -261,25 +261,74 @@ HTML statik dalam `mockup/`, Bootstrap sahaja, data palsu. Buka di
 ## Session 1B — POS Kaunter (Fasa 3)
 
 ### Fasa 3 — POS kaunter (jualan penuh)
-- [ ] `jobs/Product/ListProductsJob.php` (produk + variasi + stok)
-- [ ] `jobs/Cart/CalculateCartJob.php` (port `calcUnitPrice` + `getTotals`)
-- [ ] **Lubang penilaian promosi dalam `CalculateCartJob`** — ikut susunan
+- [x] `jobs/Product/ListProductsJob.php` (produk + variasi + stok)
+- [x] `jobs/Cart/CalculateCartJob.php` (port `calcUnitPrice` + `getTotals`)
+- [x] **Lubang penilaian promosi dalam `CalculateCartJob`** — ikut susunan
       pengiraan PELAN.md 7.5, dan baca `discount_tax_mode` dari tetapan.
       `ApplyPromotionsJob` boleh pulangkan kosong buat masa ini; yang penting
       susunan dan titik masuknya betul sekarang, bukan ditampal di Fasa 10
-- [ ] `jobs/Order/OpenOrderJob.php`, `AddOrderItemJob.php`, `CloseOrderJob.php`
-- [ ] `jobs/Stock/DeductStockJob.php` (`SELECT ... FOR UPDATE`)
-- [ ] `jobs/Transaction/CreateTransactionJob.php` (DB transaction,
+- [x] `jobs/Order/OpenOrderJob.php`, `AddOrderItemJob.php`, `CloseOrderJob.php`
+- [x] `jobs/Stock/DeductStockJob.php` (`SELECT ... FOR UPDATE`)
+- [x] `jobs/Transaction/CreateTransactionJob.php` (DB transaction,
       jana `receipt_no` unik **per outlet**)
-- [ ] `jobs/Transaction/ListTransactionsJob.php`, `GetReceiptJob.php`
-- [ ] `api/` untuk semua di atas — **tiada SQL dalam api/**
-- [ ] `cashier/index.php` + `cashier/js/` — pindah dari index.html,
+- [x] `jobs/Transaction/ListTransactionsJob.php`, `GetReceiptJob.php`
+- [x] `api/` untuk semua di atas — **tiada SQL dalam api/**
+- [x] `cashier/index.php` + `cashier/js/` — pindah dari index.html,
       **buang butang Variasi dari navbar**
-- [ ] Sahkan: jualan di KEDAI01 dan KEDAI02 kedua-duanya bermula `0001` —
+- [x] Sahkan: jualan di KEDAI01 dan KEDAI02 kedua-duanya bermula `0001` —
       nombor resit unik per outlet, bukan global
-- [ ] Sahkan: baris masuk ke `orders`, `order_items`, `transactions`,
+- [x] Sahkan: baris masuk ke `orders`, `order_items`, `transactions`,
       `transaction_items`, `stock_movements` dengan `vendor_id` betul
-- [ ] Sahkan: refresh browser → stok kekal berkurang
+- [x] Sahkan: refresh browser → stok kekal berkurang
+
+> **Hasil Fasa 3 (28 Nov 2026).** Diuji pada MariaDB 10.11 + PHP 8.3
+> (`PHP_CLI_SERVER_WORKERS=4 php -S`, supaya ujian serentak benar-benar selari).
+> curl: **135 semakan lulus, 0 gagal** — `tests/phase3/run.sh` (katalog & troli 42,
+> jualan 53, kebocoran 23, serentak 17). Playwright `tests/phase3/browser.js`:
+> **29 lulus** — PIN → buka syif → variasi → stepper → diskaun manual → tunai +
+> baki → resit → cetak → muat semula (stok kekal berkurang) → sejarah + cetak semula,
+> tiada ralat konsol. Fasa 2 `run.sh` masih **98/98** (tiada regresi).
+> Kebocoran dua arah KEDAI01 ⇄ KEDAI02: resit, sejarah, produk, pilihan variasi,
+> kaedah bayaran — semua id vendor lain → **404/422**, tiada data; Kajang tidak
+> nampak resit Bangi (vendor sama); `vendor_id`/`outlet_id` dalam badan diabaikan.
+> Semakan `0001`: `02_checkout.sh` mengosongkan sejarah demo HQ & Bangi dahulu, kemudian
+> kedua-dua vendor mendapat `K1-0001`. Dengan sejarah demo, jualan pertama menyambung
+> jujukan kedai itu (cth. `K1-0069`).
+>
+> **Fail baharu:** `jobs/` Setting/GetSettings · Product/ListProducts ·
+> Cart/CalculateCart · Promotion/ApplyPromotions (lubang, pulang kosong) ·
+> Order/OpenOrder, AddOrderItem, CloseOrder · Stock/DeductStock ·
+> Transaction/CreateTransaction, CheckoutCounter, ListTransactions, GetReceipt.
+> `api/cashier/` products · cart · checkout · transactions · receipt.
+> Halaman: `cashier/index.php` (skrin jualan sebenar), `cashier/history.php`,
+> `cashier/js/` pos · receipt · history. `Database::transaction()` (boleh bersarang),
+> `View::head()` terima lembaran gaya tambahan, bar atas kaunter kini menu lungsur
+> (jualan, sejarah, tukar kakitangan, tutup syif).
+>
+> **Pepijat yang dijumpai ujian serentak (dibetulkan):** `MAX(order_no)` /
+> `MAX(receipt_no)` selepas mengunci `outlets` masih membaca snapshot REPEATABLE READ
+> lama → `1062 Duplicate entry`. Kini bacaan berkunci (`FOR UPDATE`). Corak yang
+> sama WAJIB untuk `takeaway_no` dan `ticket_no` (Fasa 7, 9C).
+>
+> **Yang perlu diketahui Fasa 4 dan seterusnya:**
+> - Troli di pelayar = `product_id` + `option_ids` + `qty` + `note` sahaja. Setiap
+>   perubahan → `api/cashier/cart.php`; angka dipapar dari pelayan. Fasa 4 (imbas)
+>   cuma perlu cari produk lalu panggil `pickProduct()` dalam `cashier/js/pos.js`
+>   (produk bervariasi tetap buka modal).
+> - **Fasa 10:** isi badan `Promotion\ApplyPromotionsJob::handle()` sahaja — kontrak
+>   input/output dalam komen kelas itu. `CreateTransactionJob` sudah menulis
+>   `transaction_promotions` dan menaikkan `promotions.used_count` dalam transaksi sama.
+> - **Fasa 7/9:** `CreateTransactionJob->handle($orderIds, $cart, ...)` menerima
+>   beberapa pesanan (gabung bil) dan `$cart` dari `CalculateCartJob` dengan
+>   `order_item_id` pada setiap baris. Pesanan meja guna `OpenOrderJob` /
+>   `AddOrderItemJob` yang sama (stok ditolak semasa item ditambah).
+> - **Fasa 5:** resit kini dicetak melalui `window.print()` dari `#printArea`
+>   (`css/receipt.css`, 58/80 ikut `paper_width`). Label resit dari
+>   `GetReceiptJob` dalam bahasa vendor (`default_language`).
+> - **Fasa 11:** sejarah belum ada butang Void (mockup ada) — tambah bersama
+>   `VoidTransactionJob`. Stok dikembalikan melalui `stock_movements` jenis `void`.
+> - Ujian mengubah data demo: jalankan `php database/migrate.php fresh --demo`
+>   selepas `tests/phase3/run.sh`.
 
 > **Ingat keputusan 7.1 PELAN.md:** jualan kaunter tetap melalui `orders`
 > (`order_type = counter`, dibuka & ditutup serentak). Jangan tulis terus
@@ -900,4 +949,14 @@ dari rumah.**
 | 28 Nov 2026 | E-mel yang **tidak wujud** juga "dikunci" selepas 5 cubaan (dikira dari `login_attempts`) | Kalau hanya akaun sebenar dikunci, mesej "dikunci" membocorkan e-mel mana berdaftar (4.5) |
 | 28 Nov 2026 | Mendaftar peranti **menamatkan sesi admin** pada pelayar itu | Peranti kongsi terus ke skrin PIN; sesi tauke tidak tertinggal pada kaunter |
 | 28 Nov 2026 | Peranti kaunter → peranan `cashier` sahaja, peranti waiter → `waiter` sahaja; peranti dapur tiada PIN | Senarai nama pada skrin PIN ringkas dan sekatan peranan jelas |
-
+| 28 Nov 2026 | Nombor resit `{receipt_prefix kaunter}-{0001}`, jujukan **per kedai** (bukan per kaunter, bukan per hari) | Sepadan UNIQUE(outlet_id, receipt_no) dan mockup `K1-0042`. Dua kaunter satu kedai tidak boleh bertembung walaupun awalan berbeza |
+| 28 Nov 2026 | `orders.order_no` 4 digit, jujukan per kedai per `business_day` | Sepadan UNIQUE(outlet_id, business_day, order_no) |
+| 28 Nov 2026 | Nombor jujukan dijana selepas `outlets … FOR UPDATE` **dan** `MAX()` dibaca dengan `FOR UPDATE` | Bacaan biasa memakai snapshot lama (REPEATABLE READ) walaupun sudah menunggu kunci — dibuktikan oleh ujian serentak |
+| 28 Nov 2026 | `transactions.subtotal` = jumlah baris **sebelum** promosi; `promo_discount` = promosi item + bil; `total = subtotal − discount + tax + caj` | Resit boleh dibaca terus (Subjumlah − Diskaun + SST = Jumlah, seperti mockup). Asas cukai tetap ikut 7.5 (selepas promosi item) |
+| 28 Nov 2026 | Caj perkhidmatan hanya `dine_in`, caj bungkus hanya `takeaway`/`pickup`; kaunter tiada caj | 7.5 langkah 6 tidak menyebut jenis pesanan; kaunter runcit tidak sepatutnya dikenakan caj meja |
+| 28 Nov 2026 | Diskaun manual dihadkan kepada subjumlah selepas promosi; `manual_discount_needs_approval = 1` → 403 sehingga aliran kelulusan dibina | Jumlah tidak boleh negatif; kelulusan belum ada skrin, jadi tolak dengan jelas daripada lulus senyap |
+| 28 Nov 2026 | Kunci baris troli = `makeLineId()` + cincangan nota | Produk + pilihan sama tetapi nota berbeza ("bungkus asing") mesti kekal dua baris |
+| 28 Nov 2026 | Jualan kaunter = satu endpoint `checkout.php` → `CheckoutCounterJob` (penyelaras job, satu DB transaction) | 7.1: kaunter dibuka & ditutup serentak. Endpoint buka/tambah/tutup pesanan berasingan datang Fasa 7 bersama pesanan meja |
+| 28 Nov 2026 | `Database::transaction()` boleh bersarang (job dalam job menyertai transaksi luar) | `CreateTransactionJob` kekal atomik sama ada dipanggil sendiri (Fasa 9) atau dalam jualan kaunter |
+| 28 Nov 2026 | `Setting\GetSettingsJob` dibina awal (Fasa 3), `SaveSettingsJob` kekal Fasa 13 | Troli perlu `tax_rate`, `discount_tax_mode`, had diskaun; resit perlu tetapan kedai |
+| 28 Nov 2026 | Tiada medan carian di skrin jualan Fasa 3; Void tidak dipapar di sejarah | Skop Fasa 4 (carian/imbas) dan Fasa 11 (void) |
