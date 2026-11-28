@@ -1,6 +1,6 @@
 -- KedaiPOS: skema pangkalan data (40 jadual)
 -- DIJANA oleh `php database/migrate.php dump`. Jangan sunting.
--- Sumber kebenaran: database/migrations/. Migrasi terakhir: 008_receipt_print
+-- Sumber kebenaran: database/migrations/. Migrasi terakhir: 009_catalog_admin
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -486,7 +486,7 @@ CREATE TABLE `stock_movements` (
   `vendor_id` int(10) unsigned NOT NULL,
   `outlet_id` int(10) unsigned NOT NULL,
   `product_id` int(10) unsigned NOT NULL,
-  `type` enum('sale','refund','void','restock','adjustment') NOT NULL,
+  `type` enum('sale','refund','void','restock','adjustment','import') NOT NULL,
   `qty_change` decimal(10,2) NOT NULL,
   `balance_after` decimal(10,2) NOT NULL,
   `ref_transaction_id` int(10) unsigned DEFAULT NULL,

@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (id) => document.getElementById(id);
   const el = KPReceipt.el;
   const retail = T.mode === 'retail';
+  const DEFAULT_IMAGE = '../assets/img/product-default.png'; // rantai jatuh balik gambar (PELAN.md 11)
 
   const state = {
     categories: [], products: [], byId: {}, category: 'all',
@@ -72,7 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (p.icon) {
       media.textContent = p.icon;           // emoji produk: data vendor (PELAN.md 11)
     } else {
-      media.append(el('i', 'fa-solid fa-utensils'));
+      const img = document.createElement('img'); // 3. gambar lalai (PELAN.md 11)
+      img.src = DEFAULT_IMAGE; img.alt = '';
+      media.append(img);
     }
     return media;
   }

@@ -46,7 +46,8 @@ class ListProductsJob
                FROM products p
                JOIN product_outlets po
                  ON po.product_id = p.id AND po.vendor_id = p.vendor_id AND po.outlet_id = ?
-              WHERE p.vendor_id = ? AND p.is_active = 1 AND po.is_available = 1' . $idFilter . '
+              WHERE p.vendor_id = ? AND p.is_active = 1 AND po.is_available = 1
+                AND NOT EXISTS (SELECT 1 FROM categories c WHERE c.id = p.category_id AND c.vendor_id = p.vendor_id AND c.is_active = 0)' . $idFilter . '
               ORDER BY p.sort_order, p.name'
         );
         $stmt->execute(array_merge([$outletId, $this->vendorId], $ids ?? []));
@@ -107,9 +108,6 @@ class ListProductsJob
     // Gambar hanya dari folder vendor sendiri (PELAN.md 3.7, 11)
     private function imageUrl(?string $path): ?string
     {
-        if ($path === null || $path === '' || !str_starts_with($path, "uploads/products/{$this->vendorId}/")) {
-            return null;
-        }
-        return is_file(APP_ROOT . '/' . $path) ? '../' . $path : null;
+        return ProductImage::url($this->vendorId, $path);
     }
 }

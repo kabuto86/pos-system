@@ -56,3 +56,12 @@ if (!function_exists('e')) {
         return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 }
+
+if (!function_exists('qty')) {
+    // Kuantiti/stok DECIMAL(10,2) untuk paparan: "12.00" -> "12", "1.50" -> "1.5".
+    function qty(mixed $value): string
+    {
+        $s = (string) $value;
+        return str_contains($s, '.') ? rtrim(rtrim($s, '0'), '.') : $s;
+    }
+}
