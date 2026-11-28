@@ -4,9 +4,9 @@
 > satu-satunya sumber kebenaran tentang di mana kerja terhenti.
 > Baca [PELAN.md](PELAN.md) untuk keputusan reka bentuk.
 
-**Status keseluruhan:** Session 1A & 1B siap · Fasa 1 hingga 3 siap
-**Fasa terakhir siap:** Fasa 3 — POS kaunter, jualan penuh (28 Nov 2026)
-**Fasa seterusnya:** Fasa 4 — Barcode & carian (Session 2 — **mockup pusingan 3 sedia, menunggu persetujuan Sufi**)
+**Status keseluruhan:** Session 1A & 1B siap · Session 2 sedang berjalan · Fasa 1 hingga 4 siap
+**Fasa terakhir siap:** Fasa 4 — Barcode & carian (28 Nov 2026)
+**Fasa seterusnya:** Fasa 5 — Resit termal (Session 2, mockup pusingan 3 sudah dipersetujui)
 
 ### Semakan kesediaan — 26 Ogos 2026 (mesin pejabat)
 
@@ -381,18 +381,50 @@ Screenshot (deviceScaleFactor 2) dalam `mockup/screenshots/pusingan-3/`.
 ## Session 2 — Kedai Runcit Siap (Fasa 4–6)
 
 ### Fasa 4 — Barcode & carian
-- [ ] `jobs/Product/FindByBarcodeJob.php`, `SearchProductsJob.php`
-- [ ] Medan imbas pada skrin juruwang (mod `retail` sahaja)
-- [ ] Carian pantas ikut nama / barcode / SKU
-- [ ] Sahkan: pengimbas USB menaip seperti papan kekunci — uji dengan menaip
+- [x] `jobs/Product/FindByBarcodeJob.php`, `SearchProductsJob.php`
+- [x] Medan imbas pada skrin juruwang (mod `retail` sahaja)
+- [x] Carian pantas ikut nama / barcode / SKU
+- [x] Sahkan: pengimbas USB menaip seperti papan kekunci — uji dengan menaip
       digit + Enter, tiada driver diperlukan
-- [ ] Sahkan: fokus kembali ke medan imbas selepas setiap tindakan
-- [ ] Sahkan: produk **bervariasi** buka modal variasi, tidak terus masuk troli
-- [ ] Sahkan: barcode tidak dijumpai → toast ralat, fokus kekal
-- [ ] Sahkan: imbas barang sama dua kali → kuantiti baris sama jadi 2, bukan baris baharu
+- [x] Sahkan: fokus kembali ke medan imbas selepas setiap tindakan
+- [x] Sahkan: produk **bervariasi** buka modal variasi, tidak terus masuk troli
+- [x] Sahkan: barcode tidak dijumpai → toast ralat, fokus kekal
+- [x] Sahkan: imbas barang sama dua kali → kuantiti baris sama jadi 2, bukan baris baharu
       (produk bervariasi: baris sama hanya jika pilihan sama — `makeLineId()`)
-- [ ] Sahkan: **barcode sama boleh wujud dalam dua vendor** dan setiap vendor
+- [x] Sahkan: **barcode sama boleh wujud dalam dua vendor** dan setiap vendor
       hanya jumpa produknya sendiri
+
+> **Hasil Fasa 4 (28 Nov 2026).** MariaDB 10.11 + PHP 8.3 (`PHP_CLI_SERVER_WORKERS=4`).
+> curl: **70 semakan lulus, 0 gagal** — `tests/phase4/run.sh` (imbas & carian 47,
+> kebocoran 23). Playwright `tests/phase4/browser.js` (KEDAI01 runcit): **55 lulus** —
+> imbas digit + Enter (5ms seaksara, seperti pengimbas), dua imbasan laju barang sama →
+> satu baris kuantiti 2, barcode tiada → toast merah + medan kosong + fokus kekal,
+> Nasi Lemak diimbas → modal (pilihan sama → baris sama, berbeza → baris baharu),
+> carian nama + `<mark>`, anak panah + Enter, stok habis tidak boleh dipilih, SKU + Enter,
+> stepper / buang baris / klik kosong / F2 / bayar → fokus kembali, muat semula → stok
+> kekal berkurang, tiada atribut `style`, tiada ralat konsol. Regresi: Fasa 2 **98/98**,
+> Fasa 3 **135/135**, pelayar Fasa 3 **29/29** (kini pada KEDAI02 Bangi — lihat log).
+> Kebocoran KEDAI01 ⇄ KEDAI02: barcode Air Mineral sama dalam dua vendor → setiap vendor
+> dapat id sendiri; barcode / SKU / nama produk eksklusif vendor lain → **404 dengan mesej
+> sama** seperti barcode tiada, carian kosong; `vendor_id` / `outlet_id` dalam URL
+> diabaikan; Kajang tidak jumpa produk yang hanya tersedia di Bangi.
+>
+> **Fail baharu:** `jobs/Product/` FindByBarcode · SearchProducts. `api/cashier/`
+> barcode · search (GET). `cashier/partials/` retail · counter (skrin jualan dipecah
+> ikut `business_type`), `cashier/js/scan.js`. `ListProductsJob::products($outletId, $ids)`
+> kini dikongsi oleh ketiga-tiga job supaya bentuk produk sama. Terjemahan `scan.*`.
+>
+> **Yang perlu diketahui Fasa 5 dan seterusnya:**
+> - Mod dipilih di `cashier/index.php` dari `$user['terminal']['business_type']`
+>   (vendor peranti, bukan input). Mod runcit **tidak memuat katalog penuh** —
+>   `state.byId` diisi dari imbasan / carian; stok dikemas kini dari jawapan `cart.php`.
+> - Modal / toast / resit dikongsi kedua-dua mod dalam `cashier/index.php`. Fasa 5
+>   (cetak iframe) cukup ubah `#printReceipt` sekali untuk kedua-dua mod.
+> - Fokus runcit dipulangkan pada `hide.bs.modal` (bukan `hidden`) supaya imbasan dalam
+>   tempoh animasi tidak hilang. Modal baharu di skrin juruwang perlu didaftar dalam
+>   senarai `['variantModal', 'paymentModal', 'doneModal']` dalam `pos.js`.
+> - **Fasa 6:** admin CRUD perlu menolak barcode/SKU berulang dalam vendor
+>   (`UNIQUE(vendor_id, barcode)` sudah ada — tukar ralat 1062 kepada mesej medan).
 
 ### Fasa 5 — Resit termal
 
@@ -1003,3 +1035,9 @@ dari rumah.**
 | 28 Nov 2026 | `Setting\GetSettingsJob` dibina awal (Fasa 3), `SaveSettingsJob` kekal Fasa 13 | Troli perlu `tax_rate`, `discount_tax_mode`, had diskaun; resit perlu tetapan kedai |
 | 28 Nov 2026 | Tiada medan carian di skrin jualan Fasa 3; Void tidak dipapar di sejarah | Skop Fasa 4 (carian/imbas) dan Fasa 11 (void) |
 | 28 Nov 2026 | Mockup pusingan 3: mod runcit troli besar tanpa jubin; tandaan BATAL bukan VOID; kod pilihan dikunci (jawapan pertama Sufi — jubin, VOID, kod tidak dikunci — ditarik balik hari sama) | Sufi memilih cadangan penyelaras |
+| 28 Nov 2026 | Imbas = padanan **tepat** `products.barcode` sahaja; SKU / nama / awalan barcode melalui carian. Enter dengan teks berhuruf yang bukan barcode → carian, hasil pertama yang ada stok ditambah | Imbasan tidak boleh tersilap padan separuh barcode; juruwang masih boleh taip SKU + Enter |
+| 28 Nov 2026 | Carian: had 20 hasil + tanda `more`; susunan barcode/SKU tepat → nama bermula dengan teks → nama; `%` `_` dilepaskan; produk stok 0 dipapar "Habis" tetapi tidak boleh dipilih | Kedai 2,000 barang: senarai pendek, juruwang tahu barang wujud walaupun habis |
+| 28 Nov 2026 | Mod runcit tidak memuat katalog penuh; produk tidak aktif / tidak tersedia di kedai / milik vendor lain → 404 dengan mesej sama "Barcode tidak dijumpai" | Skala katalog besar; tiada beza mesej yang membocorkan kewujudan produk vendor lain |
+| 28 Nov 2026 | Medan imbas dikosongkan sebaik Enter (sebelum jawapan pelayan); fokus dipulangkan pada `hide.bs.modal` | Imbasan laju berturut-turut tidak bercampur / hilang semasa animasi modal |
+| 28 Nov 2026 | Baris "imbasan terakhir" dibuang → panel papar baris terakhir dalam troli | Panel tidak kosong selagi troli berisi |
+| 28 Nov 2026 | `tests/phase3/browser.js` dipindah ke KEDAI02 Bangi | KEDAI01 kini mod runcit (tiada jubin); aliran jubin kekal diuji pada kedai makan |

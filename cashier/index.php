@@ -10,6 +10,10 @@ if ($shift === null) {
     View::redirect('shift.php');
 }
 
+// Mod runcit (Fasa 4): troli besar + medan imbas, tiada jubin (keputusan Sufi
+// 28 Nov 2026). Jenis perniagaan dari vendor peranti, bukan dari input.
+$retail = ($user['terminal']['business_type'] ?? '') === 'retail';
+
 // Teks untuk JS (semua melalui t(); tiada teks keras dalam pos.js)
 $text = [
     'all'            => t('pos.all'),
@@ -31,74 +35,28 @@ $text = [
     'cash_short'     => t('payment.cash_short'),
     'decrease'       => t('pos.decrease'),
     'increase'       => t('pos.increase'),
+    'mode'           => $retail ? 'retail' : 'counter',
 ];
+if ($retail) {
+    $text += [
+        'retail_summary'  => t('pos.retail_summary'),
+        'results_count'   => t('scan.results_count'),
+        'results_more'    => t('scan.results_more'),
+        'no_results'      => t('scan.no_results'),
+        'no_barcode'      => t('scan.no_barcode'),
+        'stock'           => t('scan.stock'),
+        'scanned'         => t('scan.scanned'),
+        'new_badge'       => t('scan.new_badge'),
+        'remove_line'     => t('scan.remove_line'),
+    ];
+}
 
 View::head(t('pos.title'), '..', ['css/receipt.css']);
 ?>
 <div class="d-flex flex-column vh-100 d-print-none">
 <?php Partial::cashierTopbar($user, $shift); ?>
 
-  <div class="row g-0 flex-grow-1 overflow-hidden">
-
-    <!-- PANEL PRODUK -->
-    <main class="col-md-7 col-lg-8 col-xl-9 d-flex flex-column h-100 px-3 px-lg-4 pt-3">
-      <div class="alert alert-danger small py-2 d-none mb-3" role="alert" id="posError"><span data-alert-text></span></div>
-
-      <nav class="d-flex flex-nowrap kp-scroll-x mb-3 flex-shrink-0" aria-label="<?= e(t('pos.categories')) ?>" id="categoryNav"></nav>
-
-      <div class="flex-grow-1 overflow-y-auto overflow-x-hidden pb-3">
-        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 g-3" id="productGrid">
-          <div class="col-12 text-center text-body-secondary py-5" id="productLoading"><span class="spinner-border spinner-border-sm me-2"></span><?= e(t('pos.loading')) ?></div>
-        </div>
-      </div>
-    </main>
-
-    <!-- TIKET TROLI -->
-    <aside class="col-md-5 col-lg-4 col-xl-3 kp-ticket d-flex flex-column h-100">
-      <div class="d-flex justify-content-between align-items-start px-4 pt-4 pb-3">
-        <div>
-          <h2 class="h4 fw-bold mb-0"><?= e(t('pos.new_order')) ?></h2>
-          <div class="small text-body-secondary" id="cartSummary"><?= e(t('pos.cart_empty_short')) ?></div>
-        </div>
-        <button class="btn btn-sm btn-ghost-light kp-btn-icon" type="button" id="clearCart" aria-label="<?= e(t('cart.clear')) ?>" title="<?= e(t('cart.clear')) ?>"><i class="fa-regular fa-trash-can"></i></button>
-      </div>
-
-      <div class="flex-grow-1 overflow-y-auto px-4" id="cartLines">
-        <div class="text-center text-body-secondary py-5" id="cartEmpty">
-          <i class="fa-solid fa-basket-shopping fa-2x mb-3 d-block"></i><?= e(t('pos.cart_empty')) ?>
-        </div>
-      </div>
-
-      <div class="kp-ticket-foot px-4 pt-3 pb-4">
-        <dl class="row g-0 small mb-3 kp-num">
-          <dt class="col-7 fw-normal text-body-secondary"><?= e(t('cart.subtotal')) ?></dt>
-          <dd class="col-5 text-end mb-1" id="sumSubtotal">0.00</dd>
-          <dt class="col-7 fw-normal kp-ticket-promo d-none" data-row="promo"><?= e(t('cart.promo_discount')) ?></dt>
-          <dd class="col-5 text-end mb-1 kp-ticket-promo d-none" data-row="promo" id="sumPromo">0.00</dd>
-          <dt class="col-7 fw-normal text-body-secondary d-none" data-row="manual"><?= e(t('cart.manual_discount')) ?></dt>
-          <dd class="col-5 text-end mb-1 d-none" data-row="manual" id="sumManual">0.00</dd>
-          <dt class="col-7 fw-normal text-body-secondary" id="sumTaxLabel"><?= e(t('cart.tax', ['rate' => '0'])) ?></dt>
-          <dd class="col-5 text-end mb-1" id="sumTax">0.00</dd>
-        </dl>
-
-        <label for="manualDiscount" class="small text-body-secondary mb-1"><?= e(t('cart.manual_discount')) ?></label>
-        <div class="kp-discount mb-1">
-          <input type="radio" class="btn-check" name="discType" id="discRm" value="amount" checked>
-          <label class="btn" for="discRm">RM</label>
-          <input type="radio" class="btn-check" name="discType" id="discPct" value="percent">
-          <label class="btn" for="discPct">%</label>
-          <input type="text" id="manualDiscount" inputmode="decimal" autocomplete="off" placeholder="0.00">
-        </div>
-        <div class="small text-warning mb-2 d-none" id="discountError"></div>
-
-        <div class="d-flex justify-content-between align-items-end mb-3 mt-2">
-          <span class="text-body-secondary"><?= e(t('pos.total_rm')) ?></span>
-          <span class="kp-total" id="sumTotal">0.00</span>
-        </div>
-        <button class="btn btn-kunyit btn-lg kp-pay w-100" type="button" id="payButton" disabled><?= e(t('pos.pay_amount', ['amount' => '0.00'])) ?></button>
-      </div>
-    </aside>
-  </div>
+<?php require __DIR__ . ($retail ? '/partials/retail.php' : '/partials/counter.php'); ?>
 </div>
 
 <!-- MODAL BAYARAN -->
@@ -108,7 +66,7 @@ View::head(t('pos.title'), '..', ['css/receipt.css']);
       <div class="modal-header border-0">
         <div>
           <h2 class="h5 fw-bold mb-0" id="paymentTitle"><?= e(t('payment.receive')) ?></h2>
-          <div class="small text-body-secondary"><?= e(t('pos.new_order')) ?></div>
+          <div class="small text-body-secondary"><?= e(t($retail ? 'pos.new_sale' : 'pos.new_order')) ?></div>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= e(t('common.close')) ?>"></button>
       </div>
@@ -153,7 +111,7 @@ View::head(t('pos.title'), '..', ['css/receipt.css']);
         <span class="kp-thumb" id="variantThumb"><i class="fa-solid fa-utensils"></i></span>
         <div class="flex-grow-1">
           <h2 class="h5 fw-bold mb-0" id="variantTitle"></h2>
-          <div class="small text-body-secondary kp-num" id="variantBase"></div>
+          <div class="small text-body-secondary kp-num"><span id="variantBase"></span><span class="d-none" id="variantScanned"> · <i class="fa-solid fa-barcode"></i> <span></span></span></div>
         </div>
         <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="<?= e(t('common.close')) ?>"></button>
       </div>
@@ -201,10 +159,22 @@ View::head(t('pos.title'), '..', ['css/receipt.css']);
 <div class="d-none d-print-block" id="printArea"></div>
 
 <div class="toast-container position-fixed bottom-0 start-0 p-3 d-print-none">
+<?php if ($retail): ?>
+  <!-- Barcode tidak dijumpai — medan dikosongkan, fokus kekal di medan imbas -->
+  <div class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" id="scanToast">
+    <div class="d-flex">
+      <div class="toast-body">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i><strong><?= e(t('scan.not_found_title')) ?></strong> <span class="kp-num" id="scanToastCode"></span>
+        <div class="small"><?= e(t('scan.not_found_hint')) ?></div>
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="<?= e(t('common.close')) ?>"></button>
+    </div>
+  </div>
+<?php endif; ?>
   <div class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" id="posToast">
     <div class="d-flex"><div class="toast-body"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="<?= e(t('common.close')) ?>"></button></div>
   </div>
 </div>
 
 <script type="application/json" id="posText"><?= json_encode($text, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
-<?php View::foot(['js/receipt.js', 'js/pos.js']);
+<?php View::foot($retail ? ['js/receipt.js', 'js/scan.js', 'js/pos.js'] : ['js/receipt.js', 'js/pos.js']);
