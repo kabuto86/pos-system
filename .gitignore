@@ -25,3 +25,4 @@ config/app.php
 # Muat naik vendor
 uploads/*
 !uploads/.gitkeep
+!uploads/.htaccess

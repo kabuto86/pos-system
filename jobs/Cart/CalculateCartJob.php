@@ -208,7 +208,8 @@ class CalculateCartJob
                     COALESCE(po.price_override, p.price) AS price, po.stock
                FROM products p
                JOIN product_outlets po ON po.product_id = p.id AND po.vendor_id = p.vendor_id AND po.outlet_id = ?
-              WHERE p.vendor_id = ? AND p.is_active = 1 AND po.is_available = 1 AND p.id IN ({$in})"
+              WHERE p.vendor_id = ? AND p.is_active = 1 AND po.is_available = 1 AND p.id IN ({$in})
+                AND NOT EXISTS (SELECT 1 FROM categories c WHERE c.id = p.category_id AND c.vendor_id = p.vendor_id AND c.is_active = 0)"
         );
         $stmt->execute([$outletId, $this->vendorId, ...array_values($ids)]);
         $catalog = [];

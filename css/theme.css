@@ -703,6 +703,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 }
 .kp-hero-split + .kp-hero-split { border-top: 1px solid rgba(255, 255, 255, .12); }
 .kp-delta-up { color: var(--kp-kunyit); font-weight: 700; }
+.kp-delta-down { color: #F6A397; font-weight: 700; }
 .kp-bars rect { fill: rgba(255, 255, 255, .16); }
 .kp-bars rect.kp-bar-now { fill: var(--kp-kunyit); }
 .kp-bars text { fill: rgba(255, 255, 255, .55); font-size: 10px; font-family: "Figtree", sans-serif; }
@@ -1247,3 +1248,6 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .kp-tag-off { background: var(--kp-santan); color: rgba(24, 33, 29, .55); border: 1px solid var(--kp-line); }
 .kp-handle { color: rgba(24, 33, 29, .3); cursor: grab; }
 .kp-input-narrow { max-width: 7rem; }
+.kp-dropzone-preview img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.kp-dropzone.kp-dropzone-over { border-color: var(--kp-pandan-700); background: var(--kp-pandan-100); }
+.kp-sortable-ghost { opacity: .45; }
