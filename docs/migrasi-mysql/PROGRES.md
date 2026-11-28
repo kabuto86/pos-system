@@ -109,7 +109,7 @@ Screenshot (deviceScaleFactor 2) dalam `mockup/screenshots/pusingan-3/`.
       baris baru diimbas berkilat, modal pilihan dibuka bila produk bervariasi diimbas
       (`01`–`03`). Tiada segmen jenis pesanan / pesanan meja / sepanduk QR
 - [x] Resit termal & tandaan (`receipt/thermal.html`): 58mm asal, 80mm dine-in
-      (variasi 48 aksara membalut), SALINAN, BATAL, PEMULANGAN, langkah tetapan
+      (variasi 48 aksara membalut), SALINAN, VOID, PEMULANGAN, langkah tetapan
       pencetak Windows (`04`)
 - [x] Halaman cetak tanpa Bootstrap (`print/receipt-58.html`, `print/receipt-80.html`)
       dengan `css/receipt-58mm.css` / `css/receipt-80mm.css` — lebar cetak 219px / 302px,
@@ -119,6 +119,23 @@ Screenshot (deviceScaleFactor 2) dalam `mockup/screenshots/pusingan-3/`.
       pilihan & variasi halaman penuh (`11`), produk tidak dijumpai — mesej sama untuk
       vendor lain / tidak wujud (`12`), dashboard stok rendah ikut `min_stock` (`13`)
 - [ ] **Sufi setuju pusingan 3**
+
+**Keputusan Sufi atas soalan pusingan 3 (28 Nov 2026)**
+
+- [x] Mod runcit **kekalkan jubin produk** (bersama medan imbas)
+- [x] Barang sama diimbas lagi → **tambah kuantiti pada baris sama**
+- [x] Tandaan resit dibatalkan: **VOID** (sama dengan pusingan 2 & tag sejarah), bukan BATAL
+- [x] Tanda `*` untuk barang bercukai pada resit — **setuju**. Beza harga
+      (`price_delta`) **negatif dibenarkan** (cth. Gred B −0.30)
+- [x] Import CSV (syor Claude, diterima secara lalai — Sufi boleh ubah):
+      barcode/SKU yang sudah wujud → **kemas kini** nama, harga & kos (pilihan
+      "langkau" tetap ada). Lajur `stok` hanya untuk produk **baharu**; stok sedia
+      ada tidak ditindih (ubah melalui Terima stok supaya ada rekod). Kategori
+      baharu **dicipta automatik**, disenaraikan pada langkah Semak sebelum import
+- [x] Kod pilihan/kumpulan **dijana dari label, tidak dikunci** — admin boleh
+      mengubahnya. Mesti unik dalam kumpulan/produk. Resit & transaksi lama
+      menyimpan label, jadi tidak terjejas; troli yang sedang dibuka di kaunter
+      dikira semula oleh pelayan
 
 > Skrin session lain dimockup pada permulaan session masing-masing.
 
@@ -369,6 +386,8 @@ Screenshot (deviceScaleFactor 2) dalam `mockup/screenshots/pusingan-3/`.
 - [ ] Sahkan: fokus kembali ke medan imbas selepas setiap tindakan
 - [ ] Sahkan: produk **bervariasi** buka modal variasi, tidak terus masuk troli
 - [ ] Sahkan: barcode tidak dijumpai → toast ralat, fokus kekal
+- [ ] Sahkan: imbas barang sama dua kali → kuantiti baris sama jadi 2, bukan baris baharu
+      (produk bervariasi: baris sama hanya jika pilihan sama — `makeLineId()`)
 - [ ] Sahkan: **barcode sama boleh wujud dalam dua vendor** dan setiap vendor
       hanya jumpa produknya sendiri
 
@@ -421,7 +440,7 @@ baharu, tiada masalah popup blocker.
 - [ ] `cashier/js/print.js` — cetak melalui iframe tersembunyi
 - [ ] Luaskan `GetReceiptJob` — nama kedai, alamat, juruwang, kaunter, footer
       (dari `settings` vendor), **jenis pesanan, nombor meja / take-away**
-- [ ] Tandaan resit: **SALINAN** / **BATAL** / **PEMULANGAN**
+- [ ] Tandaan resit: **SALINAN** / **VOID** / **PEMULANGAN** (VOID, bukan BATAL — keputusan Sufi 28 Nov 2026)
 - [ ] **Buang** blok `@media print` lama dari `css/style.css`
 - [ ] Dokumen langkah tetapan printer Windows
 
