@@ -1200,14 +1200,9 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .kp-search-results .dropdown-item.active { background: var(--kp-pandan-100); color: var(--kp-pandan-900); }
 .kp-code { font-family: ui-monospace, Consolas, monospace; font-size: var(--kp-text-sm); color: rgba(24, 33, 29, .6); }
 
-/* Baris troli yang baru diimbas — kilat ringkas */
-.kp-ticket-line-new {
-  margin: 0 -1.5rem;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-  background: rgba(240, 168, 28, .12);
-  box-shadow: inset 3px 0 0 var(--kp-kunyit);
-}
+/* Baris troli runcit yang baru diimbas — kilat ringkas */
+.kp-row-new > * { --bs-table-bg-state: rgba(240, 168, 28, .14); }
+.kp-row-new > :first-child { border-left: 3px solid var(--kp-kunyit); }
 
 /* Admin katalog */
 .kp-thumb-sm { width: var(--kp-control); height: var(--kp-control); font-size: var(--kp-text-base); border-radius: .5rem; }
