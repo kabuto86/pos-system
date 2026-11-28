@@ -2,19 +2,26 @@
 // qty + nota SAHAJA. Setiap perubahan dihantar ke api/cashier/cart.php dan
 // angka yang dipapar datang dari pelayan (PELAN.md 7.4). Harga di modal variasi
 // cuma anggaran paparan; pelayan mengira semula semasa bayar.
+//
+// Mod runcit (T.mode = 'retail', Fasa 4): tiada jubin & katalog penuh tidak
+// dimuat. Produk datang dari scan.js (imbas / carian); troli dipapar sebagai
+// jadual besar dan fokus sentiasa kembali ke medan imbas.
 document.addEventListener('DOMContentLoaded', () => {
   const T = JSON.parse(document.getElementById('posText').textContent);
   const fmt = (s, p) => String(s).replace(/\{(\w+)\}/g, (m, k) => (p && k in p ? p[k] : m));
   const money = (v) => Number(v || 0).toFixed(2);
   const $ = (id) => document.getElementById(id);
   const el = KPReceipt.el;
+  const retail = T.mode === 'retail';
 
   const state = {
     categories: [], products: [], byId: {}, category: 'all',
     lines: [],       // [{ product_id, option_ids, qty, note, key? }]
     cart: null,      // jawapan terakhir CalculateCartJob
     seq: 0, methods: [], method: null,
+    lastAdded: null, // { product_id, sig } — baris baru diimbas (mod runcit)
   };
+  const lineSig = (optionIds, note) => optionIds.map(Number).sort((a, b) => a - b).join(',') + '|' + (note || '');
 
   const errorBox = $('posError');
   const toastEl = $('posToast');
@@ -26,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ===== KATALOG =====
   async function loadProducts() {
+    if (retail) return; // mod runcit: produk dari imbasan / carian sahaja
     const res = await KP.get('../api/cashier/products.php');
     if (!res.ok) { KP.showAlert(errorBox, res.error); return; }
     state.categories = res.data.categories;
@@ -95,18 +103,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   }
 
-  function pickProduct(p) {
-    if (p.variations.length) { openVariant(p); return; }
+  // Produk bervariasi SENTIASA buka modal, walaupun diimbas (PELAN.md 10)
+  function pickProduct(p, scannedCode) {
+    state.byId[p.id] = p; // mod runcit: data segar dari imbasan / carian
+    if (p.variations.length) { openVariant(p, scannedCode); return; }
     addLine(p, [], 1, '');
   }
 
+  // Barang sama (produk + pilihan + nota sama, makeLineId) -> kuantiti baris sama
+  // bertambah, bukan baris baharu (keputusan Sufi 28 Nov 2026)
   function addLine(p, optionIds, qty, note) {
     if (qtyInCart(p.id) + qty > Number(p.stock)) { notify(fmt(T.stock_short, { product: p.name })); return; }
-    const sig = optionIds.slice().sort((a, b) => a - b).join(',') + '|' + note;
-    const same = state.lines.find((l) => l.product_id === p.id && l.option_ids.slice().sort((a, b) => a - b).join(',') + '|' + (l.note || '') === sig);
+    const sig = lineSig(optionIds, note);
+    const same = state.lines.find((l) => l.product_id === p.id && lineSig(l.option_ids, l.note) === sig);
     if (same) same.qty = Number(same.qty) + qty;
     else state.lines.push({ product_id: p.id, option_ids: optionIds, qty, note });
-    notify(fmt(T.added, { product: p.name }));
+    state.lastAdded = { product_id: p.id, sig };
+    if (!retail) notify(fmt(T.added, { product: p.name })); // runcit: panel imbasan terakhir
     recalc();
   }
 
@@ -114,10 +127,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const variantModal = bootstrap.Modal.getOrCreateInstance($('variantModal'));
   let variant = null; // { product, qty }
 
-  function openVariant(p) {
+  function openVariant(p, scannedCode) {
     variant = { product: p, qty: 1 };
     $('variantTitle').textContent = p.name;
     $('variantBase').textContent = fmt(T.base_price, { price: money(p.price) });
+    const scanned = $('variantScanned');
+    scanned.classList.toggle('d-none', !scannedCode);
+    scanned.querySelector('span').textContent = scannedCode ? fmt(T.scanned, { code: scannedCode }) : '';
     $('variantThumb').replaceChildren(...productMedia(p, 'd-contents').childNodes);
     $('variantNote').value = '';
     $('variantQty').textContent = '1';
@@ -212,6 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     state.cart = res.data;
     // Pelayan menggabung baris sama kunci; ikut bentuk pelayan
     state.lines = res.data.lines.map((l) => ({ product_id: l.product_id, option_ids: l.option_ids, qty: l.qty, note: l.note || '' }));
+    res.data.lines.forEach((l) => { if (state.byId[l.product_id]) state.byId[l.product_id].stock = l.stock; });
     renderCart();
   }
 
@@ -237,9 +254,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderCart() {
-    const box = $('cartLines');
     const c = state.cart;
     const lines = c ? c.lines : [];
+    if (retail) renderRetailLines(lines);
+    else renderTicketLines(lines);
+    renderTotals(c, lines);
+  }
+
+  function renderTicketLines(lines) {
+    const box = $('cartLines');
     $('cartEmpty').classList.toggle('d-none', lines.length > 0);
     box.querySelectorAll('.kp-ticket-line').forEach((n) => n.remove());
     lines.forEach((l, i) => {
@@ -259,7 +282,64 @@ document.addEventListener('DOMContentLoaded', () => {
       row.append(foot);
       box.append(row);
     });
+  }
 
+  // Mod runcit: jadual troli besar. Baris terakhir ditambah ditanda kp-row-new.
+  function renderRetailLines(lines) {
+    const body = $('cartBody');
+    $('cartEmpty').classList.toggle('d-none', lines.length > 0);
+    body.querySelectorAll('tr[data-line]').forEach((n) => n.remove());
+    const last = state.lastAdded;
+    let lastLine = null;
+    lines.forEach((l, i) => {
+      const isNew = last && l.product_id === last.product_id && lineSig(l.option_ids, l.note) === last.sig;
+      if (isNew) lastLine = l;
+      const tr = el('tr', isNew ? 'kp-row-new' : '');
+      tr.dataset.line = l.key;
+      const p = state.byId[l.product_id];
+      const name = el('div', 'fw-semibold', l.product_name);
+      if (isNew) name.append(el('span', 'kp-tag kp-tag-low ms-1', T.new_badge));
+      const item = el('td');
+      item.append(name, el('div', 'kp-code', l.variant_label || (p && p.barcode) || ''));
+      if (l.note) item.append(el('div', 'small text-body-secondary fst-italic', l.note));
+      if (Number(l.discount_amount) > 0) {
+        const promo = el('div', 'small text-danger fw-semibold');
+        promo.append(el('i', 'fa-solid fa-tag me-1'), document.createTextNode((l.promotion_name || '') + ', −' + money(l.discount_amount)));
+        item.append(promo);
+      }
+      const qty = el('td', 'text-center');
+      const s = stepper(i, Number(l.qty));
+      s.classList.add('kp-stepper-light');
+      qty.append(s);
+      const remove = el('button', 'btn btn-light btn-sm kp-btn-icon');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', T.remove_line);
+      remove.title = T.remove_line;
+      remove.append(el('i', 'fa-solid fa-xmark'));
+      remove.addEventListener('click', () => { state.lines.splice(i, 1); recalc(); });
+      const rm = el('td', 'text-end');
+      rm.append(remove);
+      tr.append(el('td', 'text-body-secondary', i + 1), item, el('td', 'text-end d-none d-lg-table-cell', money(l.unit_price)),
+        qty, el('td', 'text-end fw-bold fs-5', money(l.line_total)), rm);
+      body.append(tr);
+    });
+    if (lastLine) {
+      const row = body.querySelector('tr.kp-row-new');
+      if (row) row.scrollIntoView({ block: 'nearest' });
+    }
+    // Panel imbasan terakhir (baris itu dibuang -> baris terakhir dalam troli)
+    const shown = lastLine || lines[lines.length - 1] || null;
+    $('lastEmpty').classList.toggle('d-none', !!shown);
+    $('lastScan').classList.toggle('d-none', !shown);
+    if (shown) {
+      const p = state.byId[shown.product_id];
+      $('lastName').textContent = shown.product_name;
+      $('lastDetail').textContent = shown.variant_label || (p && p.barcode) || '';
+      $('lastPrice').textContent = money(shown.unit_price);
+    }
+  }
+
+  function renderTotals(c, lines) {
     const show = (name, on) => document.querySelectorAll('[data-row="' + name + '"]').forEach((n) => n.classList.toggle('d-none', !on));
     $('sumSubtotal').textContent = money(c && c.subtotal);
     $('sumPromo').textContent = '−' + money(c && c.promo_discount);
@@ -269,7 +349,8 @@ document.addEventListener('DOMContentLoaded', () => {
     $('sumTax').textContent = money(c && c.tax);
     if (c) $('sumTaxLabel').textContent = $('sumTaxLabel').textContent.replace(/[\d.]+%/, (Number(c.tax_rate) * 100).toFixed(2).replace(/\.?0+$/, '') + '%');
     $('sumTotal').textContent = money(c && c.total);
-    $('cartSummary').textContent = c ? fmt(T.cart_summary, { count: Number(c.item_count) }) : $('cartSummary').dataset.empty;
+    $('cartSummary').textContent = !c ? $('cartSummary').dataset.empty
+      : (retail ? fmt(T.retail_summary, { lines: lines.length, units: Number(c.item_count) }) : fmt(T.cart_summary, { count: Number(c.item_count) }));
     $('payButton').textContent = fmt(T.pay, { amount: money(c && c.total) });
     $('payButton').disabled = !c || !lines.length;
   }
@@ -278,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let discountTimer = null;
   $('manualDiscount').addEventListener('input', () => { clearTimeout(discountTimer); discountTimer = setTimeout(recalc, 300); });
   document.querySelectorAll('input[name="discType"]').forEach((r) => r.addEventListener('change', recalc));
-  $('clearCart').addEventListener('click', () => { state.lines = []; $('manualDiscount').value = ''; recalc(); });
+  $('clearCart').addEventListener('click', () => { state.lines = []; state.lastAdded = null; $('manualDiscount').value = ''; recalc(); });
 
   // ===== BAYARAN =====
   const payModal = bootstrap.Modal.getOrCreateInstance($('paymentModal'));
@@ -373,6 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     payModal.hide();
     state.lines = [];
+    state.lastAdded = null;
     $('manualDiscount').value = '';
     state.cart = null;
     renderCart();
@@ -394,6 +476,38 @@ document.addEventListener('DOMContentLoaded', () => {
     if (res.ok) donePaper = KPReceipt.render($('doneReceipt'), res.data);
   }
   $('printReceipt').addEventListener('click', () => KPReceipt.print(donePaper));
+
+  // ===== MOD RUNCIT: medan imbas & fokus =====
+  if (retail) {
+    const scanToastEl = $('scanToast');
+    const scanToast = bootstrap.Toast.getOrCreateInstance(scanToastEl, { delay: 4000 });
+    const scan = KPScan.init({
+      T, el, fmt, money, media: productMedia,
+      onPick: (p, code) => pickProduct(p, code),
+      onNotFound: (code) => { $('scanToastCode').textContent = code; scanToast.show(); },
+      onError: (message) => notify(message),
+    });
+    // Fokus kembali ke medan imbas selepas setiap tindakan (PELAN.md 10):
+    // modal ditutup, butang ditekan, troli dikemas kini, toast ditutup.
+    // Fokus semasa modal MULA ditutup (bukan selepas animasi), supaya imbasan
+    // yang datang dalam tempoh itu tidak hilang. Kiraan modal sendiri kerana
+    // bayaran -> modal berjaya bertukar dalam satu detik.
+    let openModals = 0;
+    const refocus = () => { if (openModals === 0) scan.focus(); };
+    ['variantModal', 'paymentModal', 'doneModal'].forEach((id) => {
+      $(id).addEventListener('show.bs.modal', () => { openModals++; });
+      $(id).addEventListener('hide.bs.modal', () => { openModals = Math.max(0, openModals - 1); setTimeout(refocus, 0); });
+    });
+    scanToastEl.addEventListener('hidden.bs.toast', refocus);
+    document.addEventListener('click', (ev) => {
+      const t = ev.target;
+      if (t.closest('input, textarea, select, .dropdown-menu, [data-bs-toggle], .modal')) return;
+      setTimeout(refocus, 0);
+    });
+    // Diskaun manual: Enter / selesai menaip -> kembali ke medan imbas
+    $('manualDiscount').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); scan.focus(); } });
+    $('manualDiscount').addEventListener('change', refocus);
+  }
 
   loadProducts();
   loadMethods();

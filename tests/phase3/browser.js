@@ -4,6 +4,8 @@
 // (stok kekal berkurang) -> sejarah transaksi + pratonton resit.
 //
 //   node tests/phase3/browser.js   (pelayan di http://127.0.0.1:8080, selepas fresh --demo)
+// Fasa 4: KEDAI01 kini mod runcit (troli besar, tiada jubin) — aliran jubin
+// diuji pada KEDAI02 Bangi (kedai makan). Mod runcit: tests/phase4/browser.js.
 // Menulis tangkapan skrin ke $SHOTS (lalai: /tmp/kp-phase3-shots).
 const { chromium } = require('playwright');
 const { execSync } = require('child_process');
@@ -20,8 +22,8 @@ const check = (name, actual, expected) => {
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
-  const K1 = db("select id from vendors where code='KEDAI01'");
-  const HQ = db(`select id from outlets where vendor_id=${K1}`);
+  const K1 = db("select id from vendors where code='KEDAI02'");
+  const HQ = db(`select id from outlets where vendor_id=${K1} and code='BGI'`);
   const T1 = db(`select id from terminals where outlet_id=${HQ} and code='K1'`);
   const DONUT = db(`select id from products where vendor_id=${K1} and name='Donut'`);
   db("update users set failed_attempts=0, locked_until=null; delete from login_attempts;");
@@ -38,17 +40,18 @@ const check = (name, actual, expected) => {
 
   console.log('== Log masuk admin & daftar peranti');
   await page.goto(BASE + '/auth/login.php');
-  await page.fill('#email', 'ahmad@majujaya.test');
+  await page.fill('#email', 'pakmat@selera.test');
   await page.fill('#password', 'demo12345');
   await page.click('#loginForm button[type="submit"]');
   await page.waitForURL(/admin\/index\.php|auth\/outlet\.php/);
   // Daftar peranti melalui API dengan kuki & CSRF pelayar ini (aliran UI diuji Fasa 2)
   await page.goto(BASE + '/auth/outlet.php');
   const reg = await page.evaluate(async ([outlet, term]) => {
+    await KP.post('../api/auth/select-outlet.php', { outlet_id: outlet }); // KEDAI02 ada 2 kedai
     const r = await KP.post('../api/devices/register.php', { outlet_id: outlet, terminal_id: term });
     return r.status;
   }, [Number(HQ), Number(T1)]);
-  check('daftar peranti kaunter K1', reg, 200);
+  check('daftar peranti kaunter K1 Bangi', reg, 200);
 
   console.log('== PIN & buka syif');
   await page.goto(BASE + '/cashier/login.php');
@@ -141,7 +144,7 @@ const check = (name, actual, expected) => {
   check('Donut (stok 1 dijual) kini Habis', await page.locator('.kp-tile:has-text("Donut")').isDisabled(), true);
   check('stok DB Donut 0', db(`select stock from product_outlets where outlet_id=${HQ} and product_id=${DONUT}`), '0.00');
   const txn = db(`select concat(vendor_id,'/',total,'/',manual_discount) from transactions where outlet_id=${HQ} and receipt_no='${receiptNo}'`);
-  check('transaksi DB: vendor KEDAI01, 23.31, diskaun 1.00', txn, `${K1}/23.31/1.00`);
+  check('transaksi DB: vendor KEDAI02, 23.31, diskaun 1.00', txn, `${K1}/23.31/1.00`);
 
   console.log('== Sejarah transaksi');
   await page.click('header .dropdown-toggle');
