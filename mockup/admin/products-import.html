@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KedaiPOS — Import produk</title>
+<link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../../vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+<!-- Fasa 6 — import CSV pukal (ImportProductsCsvJob). Langkah 3 daripada 4:
+     semak dahulu, tiada apa-apa ditulis ke pangkalan data sehingga tekan Import.
+     Padanan barcode/SKU hanya dalam vendor semasa. -->
+
+<div class="d-flex min-vh-100">
+
+  <!-- SIDEBAR: modul Meja tersembunyi — KEDAI01 runcit, pelan Asas -->
+  <div class="kp-side-wrap flex-shrink-0">
+  <aside class="offcanvas-lg offcanvas-start kp-side h-100" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header">
+      <span class="kp-brand">KedaiPOS</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-3 pb-3">
+      <div class="d-none d-lg-flex align-items-center gap-2 px-2 pt-4 pb-3">
+        <span class="kp-brand">KedaiPOS</span>
+        <span class="kp-mockup-tag">Mockup</span>
+      </div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-pie fa-fw"></i>Ringkasan hari ini</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-chart-line fa-fw"></i>Laporan</a>
+      </nav>
+      <div class="kp-side-group">Jualan</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link active" href="products.html" aria-current="page"><i class="fa-solid fa-box fa-fw"></i>Produk</a>
+        <a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group fa-fw"></i>Kategori</a>
+        <a class="nav-link" href="variations.html"><i class="fa-solid fa-sliders fa-fw"></i>Pilihan &amp; variasi</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-tags fa-fw"></i>Promosi</a>
+      </nav>
+      <div class="kp-side-group">Operasi</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked fa-fw"></i>Stok</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-receipt fa-fw"></i>Transaksi</a>
+      </nav>
+      <div class="kp-side-group">Kedai</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-users fa-fw"></i>Kakitangan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-cash-register fa-fw"></i>Kaunter &amp; peranti</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-gear fa-fw"></i>Tetapan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-credit-card fa-fw"></i>Langganan</a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+
+  <div class="flex-grow-1 min-w-0">
+
+    <header class="d-flex align-items-center gap-2 px-3 px-lg-5 pt-4 pb-2">
+      <button class="btn btn-light kp-btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <span class="kp-chip"><i class="fa-solid fa-store"></i>Kedai Runcit Maju Jaya, Kedai Utama</span>
+      <div class="ms-auto dropdown">
+        <button class="btn btn-light kp-pill dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-regular fa-user"></i>Puan Rosnah
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#"><i class="fa-regular fa-id-card fa-fw"></i>Profil</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-language fa-fw"></i>Bahasa: Melayu</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-arrow-right-from-bracket fa-fw"></i>Log keluar</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="px-3 px-lg-5 pb-5">
+      <nav aria-label="breadcrumb" class="mt-2">
+        <ol class="breadcrumb small mb-2">
+          <li class="breadcrumb-item"><a href="products.html">Produk</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Import CSV</li>
+        </ol>
+      </nav>
+      <h1 class="h2 fw-bold mb-1">Import produk dari CSV</h1>
+      <p class="text-body-secondary mb-4">Untuk kedai dengan ribuan barang. Semak hasil di bawah sebelum apa-apa disimpan.</p>
+
+      <div class="d-flex align-items-center gap-2 mb-4 kp-scroll-x">
+        <div class="kp-step kp-step-done text-nowrap"><span class="kp-step-num"><i class="fa-solid fa-check"></i></span>Muat turun templat</div>
+        <span class="kp-step-line"></span>
+        <div class="kp-step kp-step-done text-nowrap"><span class="kp-step-num"><i class="fa-solid fa-check"></i></span>Muat naik fail</div>
+        <span class="kp-step-line"></span>
+        <div class="kp-step kp-step-active text-nowrap"><span class="kp-step-num">3</span>Semak</div>
+        <span class="kp-step-line"></span>
+        <div class="kp-step text-nowrap"><span class="kp-step-num">4</span>Siap</div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-8 d-flex flex-column gap-4">
+
+          <section class="kp-panel p-3 px-lg-4 d-flex align-items-center gap-3">
+            <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-file-csv"></i></span>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">senarai-barang-nov.csv</div>
+              <div class="small text-body-secondary kp-num">1,284 baris · 212 KB · dimuat naik 10:32 pagi</div>
+            </div>
+            <button class="btn btn-light btn-sm"><i class="fa-solid fa-arrow-rotate-left"></i>Tukar fail</button>
+          </section>
+
+          <section class="kp-panel kp-summary row g-0">
+            <div class="col-md-4 p-3 px-lg-4">
+              <div class="small text-body-secondary">Produk baharu</div>
+              <div class="kp-summary-figure text-success">1,203</div>
+            </div>
+            <div class="col-md-4 p-3 px-lg-4">
+              <div class="small text-body-secondary">Sudah wujud, dikemas kini</div>
+              <div class="kp-summary-figure">72</div>
+            </div>
+            <div class="col-md-4 p-3 px-lg-4">
+              <div class="small text-body-secondary">Ralat, tidak diimport</div>
+              <div class="kp-summary-figure text-danger">9</div>
+            </div>
+          </section>
+
+          <section class="kp-panel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-4 pb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-0">9 baris bermasalah</h2>
+                <div class="small text-body-secondary">Betulkan dalam fail asal dan muat naik semula, atau import yang lain dahulu.</div>
+              </div>
+              <button class="btn btn-light btn-sm"><i class="fa-solid fa-download"></i>Muat turun senarai ralat</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table kp-table-clean align-middle mb-0">
+                <thead>
+                  <tr><th>Baris</th><th>Nama</th><th>Masalah</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="kp-num fw-bold">18</td><td>Kicap Manis 340ml</td><td class="text-danger">Harga kosong</td></tr>
+                  <tr><td class="kp-num fw-bold">87</td><td>Sardin Tin 425g</td><td class="text-danger">Barcode <span class="kp-code">9556100200425</span> berulang di baris 211</td></tr>
+                  <tr><td class="kp-num fw-bold">211</td><td>Sardin Tin 425g (Pedas)</td><td class="text-danger">Barcode <span class="kp-code">9556100200425</span> berulang di baris 87</td></tr>
+                  <tr><td class="kp-num fw-bold">340</td><td>Teh Celup 100 Uncang</td><td class="text-danger">Harga bukan nombor: <span class="kp-code">RM3,50</span></td></tr>
+                  <tr><td class="kp-num fw-bold">502</td><td class="text-body-secondary">(kosong)</td><td class="text-danger">Nama produk kosong</td></tr>
+                  <tr><td class="kp-num fw-bold">733</td><td>Ubat Nyamuk Lingkar</td><td class="text-danger">Lajur cukai mesti <span class="kp-code">ya</span> atau <span class="kp-code">tidak</span>, dapat <span class="kp-code">Y</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="small text-body-secondary px-4 py-3 border-top">Dan 3 lagi dalam senarai ralat.</div>
+          </section>
+        </div>
+
+        <div class="col-xl-4 d-flex flex-column gap-4">
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-3">Jika barcode sudah wujud</h2>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="dup" id="dupUpdate" checked>
+              <label class="form-check-label" for="dupUpdate">Kemas kini nama, harga &amp; kos<div class="small text-body-secondary">72 produk sedia ada berubah</div></label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="dup" id="dupSkip">
+              <label class="form-check-label" for="dupSkip">Langkau, jangan ubah apa-apa</label>
+            </div>
+          </section>
+
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-3">Stok awal</h2>
+            <label for="stockOutlet" class="form-label">Lajur <span class="kp-code">stok</span> dimasukkan ke kedai</label>
+            <select class="form-select mb-2" id="stockOutlet">
+              <option selected>Kedai Utama, Seri Kembangan</option>
+            </select>
+            <div class="form-text">Direkod sebagai pergerakan stok jenis import, boleh dijejak dalam laporan stok.</div>
+          </section>
+
+          <section class="kp-panel p-4 border-warning-subtle">
+            <h2 class="h6 fw-bold mb-2"><i class="fa-solid fa-circle-info me-1 text-warning"></i>Kategori baharu akan dicipta</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="kp-chip">Minuman Panas <span class="text-body-secondary">41</span></span>
+              <span class="kp-chip">Makanan Haiwan <span class="text-body-secondary">18</span></span>
+            </div>
+          </section>
+
+          <section class="kp-panel p-4">
+            <h2 class="h6 fw-bold mb-2">Lajur templat</h2>
+            <p class="small text-body-secondary mb-0 kp-code">nama, kategori, barcode, sku, harga, kos, unit, cukai, stok, stok_min</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="sticky-bottom bg-white border-top d-flex flex-wrap gap-2 justify-content-end align-items-center py-3 px-3 mt-4 rounded-top-4">
+        <span class="small text-body-secondary me-auto">9 baris bermasalah akan ditinggalkan.</span>
+        <a href="products.html" class="btn btn-light">Batal</a>
+        <button class="btn btn-primary"><i class="fa-solid fa-file-import"></i>Import 1,275 produk</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

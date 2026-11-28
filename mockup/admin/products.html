@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KedaiPOS — Produk</title>
+<link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../../vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+<!-- Fasa 6 — admin/products.php. Senarai produk VENDOR SEMASA sahaja
+     (vendor_id dari sesi). Stok & min stok ialah nilai kedai yang dipilih. -->
+
+<div class="d-flex min-vh-100">
+
+  <!-- SIDEBAR: modul Meja tersembunyi — KEDAI01 runcit, pelan Asas -->
+  <div class="kp-side-wrap flex-shrink-0">
+  <aside class="offcanvas-lg offcanvas-start kp-side h-100" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header">
+      <span class="kp-brand">KedaiPOS</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-3 pb-3">
+      <div class="d-none d-lg-flex align-items-center gap-2 px-2 pt-4 pb-3">
+        <span class="kp-brand">KedaiPOS</span>
+        <span class="kp-mockup-tag">Mockup</span>
+      </div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-pie fa-fw"></i>Ringkasan hari ini</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-chart-line fa-fw"></i>Laporan</a>
+      </nav>
+      <div class="kp-side-group">Jualan</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link active" href="products.html" aria-current="page"><i class="fa-solid fa-box fa-fw"></i>Produk</a>
+        <a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group fa-fw"></i>Kategori</a>
+        <a class="nav-link" href="variations.html"><i class="fa-solid fa-sliders fa-fw"></i>Pilihan &amp; variasi</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-tags fa-fw"></i>Promosi</a>
+      </nav>
+      <div class="kp-side-group">Operasi</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked fa-fw"></i>Stok</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-receipt fa-fw"></i>Transaksi</a>
+      </nav>
+      <div class="kp-side-group">Kedai</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-users fa-fw"></i>Kakitangan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-cash-register fa-fw"></i>Kaunter &amp; peranti</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-gear fa-fw"></i>Tetapan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-credit-card fa-fw"></i>Langganan</a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+
+  <div class="flex-grow-1 min-w-0">
+
+    <header class="d-flex align-items-center gap-2 px-3 px-lg-5 pt-4 pb-2">
+      <button class="btn btn-light kp-btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <span class="kp-chip"><i class="fa-solid fa-store"></i>Kedai Runcit Maju Jaya, Kedai Utama</span>
+      <div class="ms-auto dropdown">
+        <button class="btn btn-light kp-pill dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-regular fa-user"></i>Puan Rosnah
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#"><i class="fa-regular fa-id-card fa-fw"></i>Profil</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-language fa-fw"></i>Bahasa: Melayu</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-arrow-right-from-bracket fa-fw"></i>Log keluar</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="px-3 px-lg-5 pb-5">
+      <div class="d-flex flex-wrap align-items-end gap-3 mt-2 mb-4">
+        <div class="me-auto">
+          <h1 class="h2 fw-bold mb-1">Produk</h1>
+          <p class="text-body-secondary mb-0">Katalog dikongsi semua kedai vendor. Harga boleh ditindih dan stok disimpan per kedai.</p>
+        </div>
+        <a href="products-import.html" class="btn btn-light"><i class="fa-solid fa-file-csv"></i>Import CSV</a>
+        <a href="product-edit.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i>Tambah produk</a>
+      </div>
+
+      <section class="kp-panel kp-summary row g-0 mb-4">
+        <div class="col-6 col-md p-3 px-lg-4"><div class="small text-body-secondary">Jumlah produk</div><div class="kp-summary-figure">1,284</div></div>
+        <div class="col-6 col-md p-3 px-lg-4"><div class="small text-body-secondary">Aktif</div><div class="kp-summary-figure">1,271</div></div>
+        <div class="col-6 col-md p-3 px-lg-4"><div class="small text-body-secondary">Bawah stok minimum</div><div class="kp-summary-figure text-warning">9</div></div>
+        <div class="col-6 col-md p-3 px-lg-4"><div class="small text-body-secondary">Habis</div><div class="kp-summary-figure text-danger">4</div></div>
+        <div class="col-12 col-md p-3 px-lg-4"><div class="small text-body-secondary">Tanpa barcode</div><div class="kp-summary-figure">37</div></div>
+      </section>
+
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <div class="kp-search flex-grow-1">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="form-control" placeholder="Cari nama, barcode atau SKU" aria-label="Cari produk">
+        </div>
+        <select class="form-select w-auto rounded-pill" aria-label="Tapis kategori">
+          <option selected>Semua kategori</option>
+          <option>Barang kering</option>
+          <option>Minuman</option>
+          <option>Sarapan</option>
+          <option>Kebersihan</option>
+          <option>Segar</option>
+        </select>
+        <div class="kp-segment" role="group" aria-label="Tapis status">
+          <input type="radio" class="btn-check" name="pf" id="pfAll" checked>
+          <label class="btn" for="pfAll">Semua</label>
+          <input type="radio" class="btn-check" name="pf" id="pfLow">
+          <label class="btn" for="pfLow">Stok rendah</label>
+          <input type="radio" class="btn-check" name="pf" id="pfOff">
+          <label class="btn" for="pfOff">Tidak aktif</label>
+        </div>
+      </div>
+
+      <div class="kp-panel">
+        <div class="table-responsive">
+          <table class="table kp-table-clean table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th class="d-none d-lg-table-cell">Kategori</th>
+                <th class="d-none d-md-table-cell">Barcode / SKU</th>
+                <th class="text-end">Harga (RM)</th>
+                <th class="text-end">Kos (RM)</th>
+                <th class="text-end d-none d-xl-table-cell">Untung</th>
+                <th class="text-end">Stok</th>
+                <th class="text-end">Status</th>
+              </tr>
+            </thead>
+            <tbody class="kp-num">
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-box"></i></span>
+                    <span><span class="fw-semibold d-block">Gula Pasir Halus 1kg</span><span class="small text-body-secondary">bungkus</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Barang kering</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9556041600011</span><span class="kp-code">GUL-001</span></td>
+                <td class="text-end fw-bold">2.85</td>
+                <td class="text-end">2.60</td>
+                <td class="text-end d-none d-xl-table-cell">8.8%</td>
+                <td class="text-end">48 <span class="small text-body-secondary">/ min 20</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-box"></i></span>
+                    <span><span class="fw-semibold d-block">Beras Super Tempatan 5kg</span><span class="small text-body-secondary">beg</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Barang kering</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9556123400028</span><span class="kp-code">BRS-005</span></td>
+                <td class="text-end fw-bold">13.00</td>
+                <td class="text-end">11.50</td>
+                <td class="text-end d-none d-xl-table-cell">11.5%</td>
+                <td class="text-end">22 <span class="small text-body-secondary">/ min 10</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-bottle-droplet"></i></span>
+                    <span><span class="fw-semibold d-block">Minyak Masak 2kg</span><span class="small text-body-secondary">botol</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Barang kering</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9556777100012</span><span class="kp-code">MYK-002</span></td>
+                <td class="text-end fw-bold">12.50</td>
+                <td class="text-end">11.20</td>
+                <td class="text-end d-none d-xl-table-cell">10.4%</td>
+                <td class="text-end"><span class="kp-tag kp-tag-low">6 / min 10</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-egg"></i></span>
+                    <span><span class="fw-semibold d-block">Telur Ayam</span><span class="small text-body-secondary">papan · <span class="text-primary fw-semibold">2 kumpulan pilihan</span></span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Segar</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9556789000014</span><span class="kp-code">TLR-000</span></td>
+                <td class="text-end fw-bold">4.90</td>
+                <td class="text-end small text-body-secondary">ikut pilihan</td>
+                <td class="text-end d-none d-xl-table-cell text-body-secondary">—</td>
+                <td class="text-end">35 <span class="small text-body-secondary">/ min 10</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-mug-hot"></i></span>
+                    <span><span class="fw-semibold d-block">Serbuk Koko 1.5kg</span><span class="small text-body-secondary">tin</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Minuman</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9556001234567</span><span class="kp-code">KKO-015</span></td>
+                <td class="text-end fw-bold">32.90</td>
+                <td class="text-end">28.40</td>
+                <td class="text-end d-none d-xl-table-cell">13.7%</td>
+                <td class="text-end">14 <span class="small text-body-secondary">/ min 6</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-pump-soap"></i></span>
+                    <span><span class="fw-semibold d-block">Sabun Basuh Serbuk 2kg</span><span class="small text-body-secondary">kotak · bercukai</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Kebersihan</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9555000111223</span><span class="kp-code">SBN-020</span></td>
+                <td class="text-end fw-bold">16.90</td>
+                <td class="text-end">13.80</td>
+                <td class="text-end d-none d-xl-table-cell">18.3%</td>
+                <td class="text-end">19 <span class="small text-body-secondary">/ min 8</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-bread-slice"></i></span>
+                    <span><span class="fw-semibold d-block">Roti Putih Sandwic</span><span class="small text-body-secondary">buku</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Sarapan</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9557000222334</span><span class="kp-code">RTI-001</span></td>
+                <td class="text-end fw-bold">3.90</td>
+                <td class="text-end">3.30</td>
+                <td class="text-end d-none d-xl-table-cell">15.4%</td>
+                <td class="text-end">12 <span class="small text-body-secondary">/ min 10</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-box"></i></span>
+                    <span><span class="fw-semibold d-block">Gula Melaka Batang</span><span class="small text-body-secondary">batang</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Barang kering</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block text-danger">Tiada barcode</span><span class="kp-code">GUL-010</span></td>
+                <td class="text-end fw-bold">4.50</td>
+                <td class="text-end">3.20</td>
+                <td class="text-end d-none d-xl-table-cell">28.9%</td>
+                <td class="text-end"><span class="kp-tag kp-tag-void">Habis / min 5</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-box"></i></span>
+                    <span><span class="fw-semibold d-block">Mi Segera Kari 5 Bungkus</span><span class="small text-body-secondary">pek</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Barang kering</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9556222000150</span><span class="kp-code">MEE-005</span></td>
+                <td class="text-end fw-bold">4.20</td>
+                <td class="text-end">3.55</td>
+                <td class="text-end d-none d-xl-table-cell">15.5%</td>
+                <td class="text-end">60 <span class="small text-body-secondary">/ min 24</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-paid">Aktif</span></td>
+              </tr>
+              <tr class="kp-txn-void">
+                <td>
+                  <a href="product-edit.html" class="d-flex align-items-center gap-3 text-reset text-decoration-none">
+                    <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-box"></i></span>
+                    <span><span class="fw-semibold d-block">Tisu Muka 4 Kotak</span><span class="small text-body-secondary">pek · bercukai</span></span>
+                  </a>
+                </td>
+                <td class="d-none d-lg-table-cell">Kebersihan</td>
+                <td class="d-none d-md-table-cell"><span class="kp-code d-block">9556333000416</span><span class="kp-code">TSU-004</span></td>
+                <td class="text-end fw-bold">9.90</td>
+                <td class="text-end">7.60</td>
+                <td class="text-end d-none d-xl-table-cell">23.2%</td>
+                <td class="text-end">9 <span class="small text-body-secondary">/ min 6</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-off">Tidak aktif</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 py-3 border-top">
+          <span class="small text-body-secondary">1–10 daripada 1,284 produk</span>
+          <nav aria-label="Halaman produk">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled"><a class="page-link" href="#" aria-label="Sebelum"><i class="fa-solid fa-chevron-left"></i></a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item disabled"><a class="page-link" href="#">…</a></li>
+              <li class="page-item"><a class="page-link" href="#">129</a></li>
+              <li class="page-item"><a class="page-link" href="#" aria-label="Seterusnya"><i class="fa-solid fa-chevron-right"></i></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

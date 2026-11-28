@@ -6,7 +6,7 @@
 
 **Status keseluruhan:** Session 1A & 1B siap · Fasa 1 hingga 3 siap
 **Fasa terakhir siap:** Fasa 3 — POS kaunter, jualan penuh (28 Nov 2026)
-**Fasa seterusnya:** Fasa 4 — Barcode & carian (Session 2 — **mockup Session 2 perlu dipersetujui dahulu**)
+**Fasa seterusnya:** Fasa 4 — Barcode & carian (Session 2 — **mockup pusingan 3 sedia, menunggu persetujuan Sufi**)
 
 ### Semakan kesediaan — 26 Ogos 2026 (mesin pejabat)
 
@@ -99,6 +99,26 @@ HTML statik dalam `mockup/`, Bootstrap sahaja, data palsu. Buka di
 - [x] Pemilih kedai + daftar peranti (`auth/outlet.html`) · buka/tutup syif (`cashier/shift.html`)
 - [x] Modal variasi (`cashier/index.html`) · sejarah + void (`cashier/history.html`) · resit 58mm, 80mm & void (`receipt/index.html`, `css/receipt.css`)
 - [x] **Sufi setuju pusingan 2** sebelum Fasa 1 dimulakan (17 Nov 2026)
+
+**Pusingan 3 — skrin Session 2** (sebelum Fasa 4 dimulakan, 28 Nov 2026)
+
+Screenshot (deviceScaleFactor 2) dalam `mockup/screenshots/pusingan-3/`.
+
+- [x] Juruwang mod runcit (`cashier/retail.html`): medan imbas sentiasa berfokus,
+      carian nama / barcode / SKU dengan senarai hasil, toast barcode tidak dijumpai,
+      baris baru diimbas berkilat, modal pilihan dibuka bila produk bervariasi diimbas
+      (`01`–`03`). Tiada segmen jenis pesanan / pesanan meja / sepanduk QR
+- [x] Resit termal & tandaan (`receipt/thermal.html`): 58mm asal, 80mm dine-in
+      (variasi 48 aksara membalut), SALINAN, BATAL, PEMULANGAN, langkah tetapan
+      pencetak Windows (`04`)
+- [x] Halaman cetak tanpa Bootstrap (`print/receipt-58.html`, `print/receipt-80.html`)
+      dengan `css/receipt-58mm.css` / `css/receipt-80mm.css` — lebar cetak 219px / 302px,
+      tiada limpahan, PDF 1 halaman (`05`, `06`)
+- [x] Admin: senarai produk (`07`), tambah/sunting produk + harga & stok setiap kedai
+      + ralat barcode berulang (`08`), import CSV langkah semak (`09`), kategori (`10`),
+      pilihan & variasi halaman penuh (`11`), produk tidak dijumpai — mesej sama untuk
+      vendor lain / tidak wujud (`12`), dashboard stok rendah ikut `min_stock` (`13`)
+- [ ] **Sufi setuju pusingan 3**
 
 > Skrin session lain dimockup pada permulaan session masing-masing.
 

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KedaiPOS — Juruwang (kedai runcit)</title>
+<link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../../vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+
+<!-- Fasa 4 — mod runcit (business_type = retail). Beza dengan mod kedai makan:
+     tiada segmen jenis pesanan, tiada butang pesanan meja, tiada sepanduk QR.
+     Medan imbas sentiasa berfokus; fokus kembali ke sini selepas setiap tindakan. -->
+<div class="d-flex flex-column vh-100">
+
+  <header class="kp-topbar flex-shrink-0">
+    <div class="d-flex align-items-center gap-3 px-3 px-lg-4 py-2">
+      <span class="kp-brand">KedaiPOS</span>
+      <span class="kp-mockup-tag">Mockup</span>
+      <div class="vr d-none d-lg-block"></div>
+      <div class="d-none d-lg-block lh-sm">
+        <div class="fw-bold">Kedai Runcit Maju Jaya</div>
+        <div class="small text-body-secondary">Kedai Utama, Seri Kembangan</div>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <span class="kp-chip"><i class="fa-solid fa-cash-register"></i>Kaunter 1</span>
+        <span class="kp-chip d-none d-sm-inline-flex"><span class="kp-status kp-status-live">Syif sejak 07:30</span></span>
+        <div class="dropdown">
+          <button class="btn btn-light kp-pill dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-regular fa-user"></i>Siti
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="history.html"><i class="fa-solid fa-clock-rotate-left fa-fw"></i>Sejarah transaksi</a></li>
+            <li><a class="dropdown-item" href="login.html"><i class="fa-solid fa-lock fa-fw"></i>Kunci skrin</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="shift.html"><i class="fa-solid fa-door-closed fa-fw"></i>Tutup syif</a></li>
+            <li><a class="dropdown-item text-danger" href="login.html"><i class="fa-solid fa-arrow-right-from-bracket fa-fw"></i>Log keluar</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="row g-0 flex-grow-1 overflow-hidden">
+
+    <main class="col-md-7 col-lg-8 col-xl-9 d-flex flex-column h-100 px-3 px-lg-4 pt-3">
+
+      <!-- MEDAN IMBAS + CARIAN PANTAS (nama / barcode / SKU).
+           Digit + Enter (pengimbas USB) → terus ke troli.
+           Huruf → senarai hasil di bawah, pilih dengan anak panah + Enter. -->
+      <div class="position-relative mb-3 flex-shrink-0">
+        <div class="kp-search">
+          <i class="fa-solid fa-barcode"></i>
+          <input type="text" class="form-control" id="scanInput" value="gula" placeholder="Imbas barcode, atau taip nama / SKU" aria-label="Imbas atau cari produk" autocomplete="off" autofocus>
+          <span class="kp-status kp-status-live text-nowrap d-none d-md-inline-flex">Sedia imbas</span>
+          <span class="kp-kbd d-none d-sm-inline">F2</span>
+        </div>
+
+        <div class="dropdown-menu show kp-search-results shadow" id="searchResults" role="listbox" aria-label="Hasil carian">
+          <div class="d-flex justify-content-between px-2 pt-1 pb-2 small text-body-secondary">
+            <span>4 produk sepadan dengan "gula"</span>
+            <span class="d-none d-lg-inline"><span class="kp-kbd">↑ ↓</span> pilih · <span class="kp-kbd">Enter</span> tambah · <span class="kp-kbd">Esc</span> tutup</span>
+          </div>
+          <button class="dropdown-item active" role="option" aria-selected="true">
+            <span class="kp-thumb"><i class="fa-solid fa-box"></i></span>
+            <span class="flex-grow-1 min-w-0">
+              <span class="d-block fw-semibold"><mark>Gula</mark> Pasir Halus 1kg</span>
+              <span class="kp-code">9556041600011 · GUL-001</span>
+            </span>
+            <span class="text-end">
+              <span class="d-block fw-bold kp-num">RM 2.85</span>
+              <span class="small text-body-secondary">Stok 48</span>
+            </span>
+          </button>
+          <button class="dropdown-item" role="option">
+            <span class="kp-thumb"><i class="fa-solid fa-box"></i></span>
+            <span class="flex-grow-1 min-w-0">
+              <span class="d-block fw-semibold"><mark>Gula</mark> Kasar 1kg</span>
+              <span class="kp-code">9556041600028 · GUL-002</span>
+            </span>
+            <span class="text-end">
+              <span class="d-block fw-bold kp-num">RM 2.85</span>
+              <span class="small text-body-secondary">Stok 31</span>
+            </span>
+          </button>
+          <button class="dropdown-item" role="option">
+            <span class="kp-thumb"><i class="fa-solid fa-box"></i></span>
+            <span class="flex-grow-1 min-w-0">
+              <span class="d-block fw-semibold"><mark>Gula</mark> Perang 500g</span>
+              <span class="kp-code">9556041600035 · GUL-005</span>
+            </span>
+            <span class="text-end">
+              <span class="d-block fw-bold kp-num">RM 3.20</span>
+              <span class="kp-tag kp-tag-low">Tinggal 4</span>
+            </span>
+          </button>
+          <button class="dropdown-item" role="option" disabled>
+            <span class="kp-thumb"><i class="fa-solid fa-box"></i></span>
+            <span class="flex-grow-1 min-w-0">
+              <span class="d-block fw-semibold"><mark>Gula</mark> Melaka Batang</span>
+              <span class="kp-code">Tiada barcode · GUL-010</span>
+            </span>
+            <span class="text-end">
+              <span class="d-block fw-bold kp-num">RM 4.50</span>
+              <span class="kp-tag kp-tag-void">Habis</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="d-flex flex-nowrap kp-scroll-x mb-3 flex-shrink-0" aria-label="Kategori">
+        <button class="kp-cat active">Semua<span class="kp-count">1,284</span></button>
+        <button class="kp-cat">Barang kering<span class="kp-count">412</span></button>
+        <button class="kp-cat">Minuman<span class="kp-count">236</span></button>
+        <button class="kp-cat">Sarapan<span class="kp-count">97</span></button>
+        <button class="kp-cat">Kebersihan<span class="kp-count">188</span></button>
+        <button class="kp-cat">Segar<span class="kp-count">24</span></button>
+      </nav>
+
+      <!-- Jubin tetap ada untuk barang tanpa barcode (telur, sayur, roti) -->
+      <div class="flex-grow-1 overflow-y-auto overflow-x-hidden pb-3">
+        <div class="row row-cols-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 g-3">
+          <div class="col">
+            <button class="kp-tile" data-bs-toggle="modal" data-bs-target="#variantModal">
+              <span class="kp-tile-flag kp-flag-var">Ada pilihan</span>
+              <span class="kp-tile-media"><i class="fa-solid fa-egg"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Telur Ayam</span>
+                <span class="kp-tile-price d-block">RM 4.90</span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile">
+              <span class="kp-tile-media"><i class="fa-solid fa-bread-slice"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Roti Putih Sandwic</span>
+                <span class="kp-tile-price d-block">RM 3.90</span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile">
+              <span class="kp-tile-flag kp-flag-low">Tinggal 6</span>
+              <span class="kp-tile-media"><i class="fa-solid fa-bottle-droplet"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Minyak Masak 2kg</span>
+                <span class="kp-tile-price d-block">RM 12.50</span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile">
+              <span class="kp-tile-media"><i class="fa-solid fa-box"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Beras Super Tempatan 5kg</span>
+                <span class="kp-tile-price d-block">RM 13.00</span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile">
+              <span class="kp-tile-media"><i class="fa-solid fa-box"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Gula Pasir Halus 1kg</span>
+                <span class="kp-tile-price d-block">RM 2.85</span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile">
+              <span class="kp-tile-media"><i class="fa-solid fa-mug-hot"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Serbuk Koko 1.5kg</span>
+                <span class="kp-tile-price d-block">RM 32.90</span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile">
+              <span class="kp-tile-flag kp-flag-promo">Jimat RM 1</span>
+              <span class="kp-tile-media"><i class="fa-solid fa-pump-soap"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Sabun Basuh Serbuk 2kg</span>
+                <span class="kp-tile-price d-block text-danger">RM 15.90
+                  <small class="text-body-secondary text-decoration-line-through fw-normal">16.90</small></span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile" disabled>
+              <span class="kp-tile-flag kp-flag-out">Habis</span>
+              <span class="kp-tile-media"><i class="fa-solid fa-box"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Gula Melaka Batang</span>
+                <span class="kp-tile-price d-block">RM 4.50</span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile">
+              <span class="kp-tile-media"><i class="fa-solid fa-bottle-water"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Air Mineral 1.5L</span>
+                <span class="kp-tile-price d-block">RM 1.60</span>
+              </span>
+            </button>
+          </div>
+          <div class="col">
+            <button class="kp-tile">
+              <span class="kp-tile-media"><i class="fa-solid fa-box"></i></span>
+              <span class="kp-tile-body">
+                <span class="kp-tile-name d-block">Mi Segera Kari 5 Bungkus</span>
+                <span class="kp-tile-price d-block">RM 4.20</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TIKET TROLI: baris baru diimbas berkilat kunyit sekejap -->
+    <aside class="col-md-5 col-lg-4 col-xl-3 kp-ticket d-flex flex-column h-100">
+
+      <div class="d-flex justify-content-between align-items-start px-4 pt-4 pb-3">
+        <div>
+          <h2 class="h4 fw-bold mb-0">Jualan baharu</h2>
+          <div class="small text-body-secondary">5 item, 6 unit</div>
+        </div>
+        <button class="btn btn-sm btn-ghost-light kp-btn-icon" aria-label="Kosongkan troli" title="Kosongkan troli"><i class="fa-regular fa-trash-can"></i></button>
+      </div>
+
+      <div class="flex-grow-1 overflow-y-auto px-4">
+        <div class="kp-ticket-line py-3">
+          <div class="d-flex justify-content-between gap-2">
+            <span class="fw-semibold">Gula Pasir Halus 1kg</span>
+            <span class="fw-semibold kp-num">5.70</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <div class="kp-stepper">
+              <button aria-label="Kurang"><i class="fa-solid fa-minus"></i></button><span>2</span><button aria-label="Tambah"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <small class="text-body-secondary kp-num">2.85 seunit</small>
+          </div>
+        </div>
+        <div class="kp-ticket-line py-3">
+          <div class="d-flex justify-content-between gap-2">
+            <span class="fw-semibold">Telur Ayam</span>
+            <span class="fw-semibold kp-num">13.50</span>
+          </div>
+          <div class="kp-ticket-variant">Gred A, 30 biji (sepapan)</div>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <div class="kp-stepper">
+              <button aria-label="Kurang"><i class="fa-solid fa-minus"></i></button><span>1</span><button aria-label="Tambah"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <small class="text-body-secondary kp-num">13.50 seunit</small>
+          </div>
+        </div>
+        <div class="kp-ticket-line py-3">
+          <div class="d-flex justify-content-between gap-2">
+            <span class="fw-semibold">Roti Putih Sandwic</span>
+            <span class="fw-semibold kp-num">3.90</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <div class="kp-stepper">
+              <button aria-label="Kurang"><i class="fa-solid fa-minus"></i></button><span>1</span><button aria-label="Tambah"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <small class="text-body-secondary kp-num">3.90 seunit</small>
+          </div>
+        </div>
+        <div class="kp-ticket-line py-3">
+          <div class="d-flex justify-content-between gap-2">
+            <span class="fw-semibold">Sabun Basuh Serbuk 2kg</span>
+            <span class="fw-semibold kp-num">16.90</span>
+          </div>
+          <div class="kp-ticket-promo"><i class="fa-solid fa-tag me-1"></i>Promosi Hujung Bulan, −1.00</div>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <div class="kp-stepper">
+              <button aria-label="Kurang"><i class="fa-solid fa-minus"></i></button><span>1</span><button aria-label="Tambah"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <small class="text-body-secondary kp-num">16.90 seunit</small>
+          </div>
+        </div>
+        <div class="kp-ticket-line kp-ticket-line-new py-3">
+          <div class="d-flex justify-content-between gap-2">
+            <span class="fw-semibold">Minyak Masak 2kg</span>
+            <span class="fw-semibold kp-num">12.50</span>
+          </div>
+          <div class="kp-ticket-variant"><i class="fa-solid fa-barcode me-1"></i>Baru diimbas</div>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <div class="kp-stepper">
+              <button aria-label="Kurang"><i class="fa-solid fa-minus"></i></button><span>1</span><button aria-label="Tambah"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <small class="text-body-secondary kp-num">12.50 seunit</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="kp-ticket-foot px-4 pt-3 pb-4">
+        <dl class="row g-0 small mb-3 kp-num">
+          <dt class="col-7 fw-normal text-body-secondary">Subjumlah</dt>
+          <dd class="col-5 text-end mb-1">52.50</dd>
+          <dt class="col-7 fw-normal kp-ticket-promo">Diskaun promosi</dt>
+          <dd class="col-5 text-end mb-1 kp-ticket-promo">−1.00</dd>
+          <dt class="col-7 fw-normal text-body-secondary">Cukai SST 6% (1 item)</dt>
+          <dd class="col-5 text-end mb-1">0.95</dd>
+        </dl>
+
+        <label for="manualDiscount" class="small text-body-secondary mb-1">Diskaun manual</label>
+        <div class="kp-discount mb-3">
+          <input type="radio" class="btn-check" name="discType" id="discRm" checked>
+          <label class="btn" for="discRm">RM</label>
+          <input type="radio" class="btn-check" name="discType" id="discPct">
+          <label class="btn" for="discPct">%</label>
+          <input type="text" id="manualDiscount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </div>
+
+        <div class="d-flex justify-content-between align-items-end mb-3">
+          <span class="text-body-secondary">Jumlah (RM)</span>
+          <span class="kp-total">52.45</span>
+        </div>
+        <button class="btn btn-kunyit btn-lg kp-pay w-100">Bayar RM 52.45</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- TOAST: barcode tidak dijumpai — fokus kekal di medan imbas, medan dikosongkan -->
+<div class="toast-container position-fixed bottom-0 start-0 p-3">
+  <div class="toast show align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" id="scanToast">
+    <div class="d-flex">
+      <div class="toast-body">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i><strong>Barcode tidak dijumpai:</strong> <span class="kp-num">9551234000999</span>
+        <div class="small">Imbas semula, atau taip nama barang.</div>
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL VARIASI: barcode produk bervariasi TIDAK terus masuk troli (PELAN.md 10) -->
+<div class="modal fade kp-modal" id="variantModal" tabindex="-1" aria-labelledby="variantTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content p-2">
+      <div class="modal-header border-0 gap-3">
+        <span class="kp-thumb"><i class="fa-solid fa-egg"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h5 fw-bold mb-0" id="variantTitle">Telur Ayam</h2>
+          <div class="small text-body-secondary kp-num">Harga asas RM 4.90 · <i class="fa-solid fa-barcode"></i> diimbas 9556789000014</div>
+        </div>
+        <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <fieldset class="mb-4">
+          <div class="d-flex justify-content-between align-items-baseline mb-2">
+            <legend class="h6 fw-bold mb-0 w-auto">Gred</legend>
+            <span class="kp-group-rule kp-group-rule-req">Wajib, pilih 1</span>
+          </div>
+          <div class="kp-segment w-100">
+            <input type="radio" class="btn-check" name="optGred" id="gredA" checked>
+            <label class="btn flex-fill" for="gredA">Gred A</label>
+            <input type="radio" class="btn-check" name="optGred" id="gredB">
+            <label class="btn flex-fill" for="gredB">Gred B</label>
+            <input type="radio" class="btn-check" name="optGred" id="gredC">
+            <label class="btn flex-fill" for="gredC">Gred C</label>
+          </div>
+        </fieldset>
+        <fieldset class="mb-2">
+          <div class="d-flex justify-content-between align-items-baseline mb-2">
+            <legend class="h6 fw-bold mb-0 w-auto">Kuantiti</legend>
+            <span class="kp-group-rule kp-group-rule-req">Wajib, pilih 1</span>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <input type="radio" class="btn-check" name="optQty" id="qty10">
+            <label class="kp-option" for="qty10"><span class="kp-option-mark"><i class="fa-solid fa-check"></i></span>10 biji<span class="kp-option-delta">+0.00</span></label>
+            <input type="radio" class="btn-check" name="optQty" id="qty30" checked>
+            <label class="kp-option" for="qty30"><span class="kp-option-mark"><i class="fa-solid fa-check"></i></span>30 biji (sepapan)<span class="kp-option-delta">+8.60</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="modal-footer border-0 flex-nowrap">
+        <div class="kp-stepper kp-stepper-light me-auto">
+          <button aria-label="Kurang"><i class="fa-solid fa-minus"></i></button><span>1</span><button aria-label="Tambah"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <button class="btn btn-primary btn-lg text-nowrap" data-bs-dismiss="modal">Tambah ke troli, RM 13.50</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

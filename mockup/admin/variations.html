@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KedaiPOS — Pilihan & variasi</title>
+<link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../../vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+<!-- Fasa 6 — admin/variations.php (dipindah dari modal js/admin.js jadi halaman penuh).
+     variation_groups + variation_options. Lajur code dijana dari label semasa
+     dicipta dan DIKUNCI selepas itu — makeLineId() bergantung padanya. -->
+
+<div class="d-flex min-vh-100">
+
+  <!-- SIDEBAR: modul Meja tersembunyi — KEDAI01 runcit, pelan Asas -->
+  <div class="kp-side-wrap flex-shrink-0">
+  <aside class="offcanvas-lg offcanvas-start kp-side h-100" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header">
+      <span class="kp-brand">KedaiPOS</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-3 pb-3">
+      <div class="d-none d-lg-flex align-items-center gap-2 px-2 pt-4 pb-3">
+        <span class="kp-brand">KedaiPOS</span>
+        <span class="kp-mockup-tag">Mockup</span>
+      </div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-pie fa-fw"></i>Ringkasan hari ini</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-chart-line fa-fw"></i>Laporan</a>
+      </nav>
+      <div class="kp-side-group">Jualan</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="products.html"><i class="fa-solid fa-box fa-fw"></i>Produk</a>
+        <a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group fa-fw"></i>Kategori</a>
+        <a class="nav-link active" href="variations.html" aria-current="page"><i class="fa-solid fa-sliders fa-fw"></i>Pilihan &amp; variasi</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-tags fa-fw"></i>Promosi</a>
+      </nav>
+      <div class="kp-side-group">Operasi</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked fa-fw"></i>Stok</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-receipt fa-fw"></i>Transaksi</a>
+      </nav>
+      <div class="kp-side-group">Kedai</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-users fa-fw"></i>Kakitangan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-cash-register fa-fw"></i>Kaunter &amp; peranti</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-gear fa-fw"></i>Tetapan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-credit-card fa-fw"></i>Langganan</a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+
+  <div class="flex-grow-1 min-w-0">
+
+    <header class="d-flex align-items-center gap-2 px-3 px-lg-5 pt-4 pb-2">
+      <button class="btn btn-light kp-btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <span class="kp-chip"><i class="fa-solid fa-store"></i>Kedai Runcit Maju Jaya, Kedai Utama</span>
+      <div class="ms-auto dropdown">
+        <button class="btn btn-light kp-pill dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-regular fa-user"></i>Puan Rosnah
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#"><i class="fa-regular fa-id-card fa-fw"></i>Profil</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-language fa-fw"></i>Bahasa: Melayu</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-arrow-right-from-bracket fa-fw"></i>Log keluar</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="px-3 px-lg-5 pb-5">
+      <div class="d-flex flex-wrap align-items-end gap-3 mt-2 mb-4">
+        <div class="me-auto">
+          <h1 class="h2 fw-bold mb-1">Pilihan &amp; variasi</h1>
+          <p class="text-body-secondary mb-0">Gred, saiz atau perisa. Harga di kaunter = harga produk + beza harga setiap pilihan.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-xl-3">
+          <section class="kp-panel p-3">
+            <div class="kp-search mb-3">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" class="form-control" placeholder="Cari produk" aria-label="Cari produk">
+            </div>
+            <div class="small text-body-secondary px-2 mb-2">Produk dengan pilihan</div>
+            <nav class="nav nav-pills flex-column">
+              <a href="#" class="nav-link active d-flex justify-content-between align-items-center" aria-current="true">Telur Ayam<span class="small fw-normal">2 kumpulan</span></a>
+              <a href="#" class="nav-link d-flex justify-content-between align-items-center">Kain Pelikat<span class="small text-body-secondary">1 kumpulan</span></a>
+              <a href="#" class="nav-link d-flex justify-content-between align-items-center">Ubat Gigi 150g<span class="small text-body-secondary">1 kumpulan</span></a>
+              <a href="#" class="nav-link d-flex justify-content-between align-items-center">Ais Krim Cawan<span class="small text-body-secondary">1 kumpulan</span></a>
+            </nav>
+            <hr>
+            <label for="addTo" class="form-label px-1">Tambah pilihan pada produk lain</label>
+            <select class="form-select" id="addTo">
+              <option selected>Pilih produk…</option>
+              <option>Beras Super Tempatan 5kg</option>
+              <option>Roti Putih Sandwic</option>
+            </select>
+          </section>
+        </div>
+
+        <div class="col-lg-8 col-xl-9 d-flex flex-column gap-4">
+          <section class="kp-panel p-3 px-lg-4 d-flex flex-wrap align-items-center gap-3">
+            <span class="kp-thumb kp-thumb-sm"><i class="fa-solid fa-egg"></i></span>
+            <div class="flex-grow-1">
+              <div class="fw-bold">Telur Ayam</div>
+              <div class="small text-body-secondary kp-num">Harga asas RM 4.90 · barcode 9556789000014</div>
+            </div>
+            <div class="text-end">
+              <div class="small text-body-secondary">Julat harga di kaunter</div>
+              <div class="fw-bold kp-num">RM 4.60 – RM 13.50</div>
+            </div>
+            <a href="product-edit.html" class="btn btn-light btn-sm"><i class="fa-solid fa-pen"></i>Sunting produk</a>
+          </section>
+
+          <section class="kp-panel">
+            <div class="d-flex flex-wrap align-items-end gap-3 p-4 pb-3">
+              <i class="fa-solid fa-grip-vertical kp-handle align-self-center" aria-label="Seret untuk susun kumpulan"></i>
+              <div class="flex-grow-1">
+                <label class="form-label" for="ggred">Nama kumpulan</label>
+                <input type="text" class="form-control" id="ggred" value="Gred">
+              </div>
+              <div>
+                <div class="form-label">Cara pilih</div>
+                <div class="kp-segment" role="group" aria-label="Cara pilih">
+                  <input type="radio" class="btn-check" name="tgred" id="tgred1" checked>
+                  <label class="btn" for="tgred1">Pilih 1</label>
+                  <input type="radio" class="btn-check" name="tgred" id="tgred2">
+                  <label class="btn" for="tgred2">Boleh lebih</label>
+                </div>
+              </div>
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="rgred" checked>
+                <label class="form-check-label ms-2" for="rgred">Wajib</label>
+              </div>
+              <button class="btn btn-light kp-btn-icon text-danger" aria-label="Buang kumpulan"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+            <div class="table-responsive">
+              <table class="table kp-table-clean align-middle mb-0">
+                <thead>
+                  <tr><th></th><th>Label</th><th>Kod</th><th class="text-end">Beza harga (RM)</th><th class="text-end">Aktif</th><th></th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td><input type="text" class="form-control form-control-sm" value="Gred A" aria-label="Label pilihan"></td>
+                    <td><span class="kp-code">a</span></td>
+                    <td><input type="text" class="form-control form-control-sm kp-input-narrow kp-num text-end" inputmode="decimal" value="0.00" aria-label="Beza harga"></td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Buang pilihan"><i class="fa-solid fa-xmark"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td><input type="text" class="form-control form-control-sm" value="Gred B" aria-label="Label pilihan"></td>
+                    <td><span class="kp-code">b</span></td>
+                    <td><input type="text" class="form-control form-control-sm kp-input-narrow kp-num text-end" inputmode="decimal" value="-0.30" aria-label="Beza harga"></td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Buang pilihan"><i class="fa-solid fa-xmark"></i></button></td>
+                  </tr>
+                  <tr class="kp-txn-void">
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td><input type="text" class="form-control form-control-sm" value="Gred C" aria-label="Label pilihan"></td>
+                    <td><span class="kp-code">c</span></td>
+                    <td><input type="text" class="form-control form-control-sm kp-input-narrow kp-num text-end" inputmode="decimal" value="-0.60" aria-label="Beza harga"></td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Buang pilihan"><i class="fa-solid fa-xmark"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center px-4 py-3 border-top">
+              <button class="btn btn-light btn-sm"><i class="fa-solid fa-plus"></i>Tambah pilihan</button>
+              <span class="small text-body-secondary">Kod <span class="kp-code">gred</span></span>
+            </div>
+          </section>
+
+          <section class="kp-panel">
+            <div class="d-flex flex-wrap align-items-end gap-3 p-4 pb-3">
+              <i class="fa-solid fa-grip-vertical kp-handle align-self-center" aria-label="Seret untuk susun kumpulan"></i>
+              <div class="flex-grow-1">
+                <label class="form-label" for="gkuantiti">Nama kumpulan</label>
+                <input type="text" class="form-control" id="gkuantiti" value="Kuantiti">
+              </div>
+              <div>
+                <div class="form-label">Cara pilih</div>
+                <div class="kp-segment" role="group" aria-label="Cara pilih">
+                  <input type="radio" class="btn-check" name="tkuantiti" id="tkuantiti1" checked>
+                  <label class="btn" for="tkuantiti1">Pilih 1</label>
+                  <input type="radio" class="btn-check" name="tkuantiti" id="tkuantiti2">
+                  <label class="btn" for="tkuantiti2">Boleh lebih</label>
+                </div>
+              </div>
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="rkuantiti" checked>
+                <label class="form-check-label ms-2" for="rkuantiti">Wajib</label>
+              </div>
+              <button class="btn btn-light kp-btn-icon text-danger" aria-label="Buang kumpulan"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+            <div class="table-responsive">
+              <table class="table kp-table-clean align-middle mb-0">
+                <thead>
+                  <tr><th></th><th>Label</th><th>Kod</th><th class="text-end">Beza harga (RM)</th><th class="text-end">Aktif</th><th></th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td><input type="text" class="form-control form-control-sm" value="10 biji" aria-label="Label pilihan"></td>
+                    <td><span class="kp-code">10</span></td>
+                    <td><input type="text" class="form-control form-control-sm kp-input-narrow kp-num text-end" inputmode="decimal" value="0.00" aria-label="Beza harga"></td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Buang pilihan"><i class="fa-solid fa-xmark"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td><input type="text" class="form-control form-control-sm" value="30 biji (sepapan)" aria-label="Label pilihan"></td>
+                    <td><span class="kp-code">30</span></td>
+                    <td><input type="text" class="form-control form-control-sm kp-input-narrow kp-num text-end" inputmode="decimal" value="8.60" aria-label="Beza harga"></td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Buang pilihan"><i class="fa-solid fa-xmark"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center px-4 py-3 border-top">
+              <button class="btn btn-light btn-sm"><i class="fa-solid fa-plus"></i>Tambah pilihan</button>
+              <span class="small text-body-secondary">Kod <span class="kp-code">kuantiti</span></span>
+            </div>
+          </section>
+
+          <button class="btn btn-light align-self-start"><i class="fa-solid fa-plus"></i>Tambah kumpulan</button>
+
+          <div class="sticky-bottom bg-white border-top d-flex flex-wrap gap-2 justify-content-end align-items-center py-3 px-3 rounded-top-4">
+            <span class="small text-body-secondary me-auto"><i class="fa-solid fa-circle-info me-1"></i>Pilihan tidak aktif disorok di kaunter; jualan lama kekal.</span>
+            <button class="btn btn-light">Batal</button>
+            <button class="btn btn-primary"><i class="fa-solid fa-check"></i>Simpan pilihan</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

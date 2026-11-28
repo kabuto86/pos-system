@@ -1181,3 +1181,74 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .kp-tag-void { background: var(--kp-cili-100); color: #8E2318; }
 .kp-tag-online { background: var(--kp-kunyit-100); color: #7A5308; }
 .kp-receipt-stage { background: var(--kp-santan); }
+
+/* =========================================================
+   Pusingan 3 — Session 2 (imbas runcit, admin katalog)
+   ========================================================= */
+
+/* Medan imbas: senarai hasil carian di bawah medan */
+.kp-search-results {
+  top: calc(100% + .35rem);
+  left: 0;
+  right: 0;
+  padding: .4rem;
+  border-radius: .875rem;
+}
+.kp-search-results .dropdown-item { padding: .55rem .65rem; }
+.kp-search-results .kp-thumb { width: var(--kp-control); height: var(--kp-control); font-size: var(--kp-text-base); border-radius: .5rem; }
+.kp-search-results mark { padding: 0; background: var(--kp-kunyit-100); color: inherit; }
+.kp-search-results .dropdown-item.active { background: var(--kp-pandan-100); color: var(--kp-pandan-900); }
+.kp-code { font-family: ui-monospace, Consolas, monospace; font-size: var(--kp-text-sm); color: rgba(24, 33, 29, .6); }
+
+/* Baris troli yang baru diimbas — kilat ringkas */
+.kp-ticket-line-new {
+  margin: 0 -1.5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  background: rgba(240, 168, 28, .12);
+  box-shadow: inset 3px 0 0 var(--kp-kunyit);
+}
+
+/* Admin katalog */
+.kp-thumb-sm { width: var(--kp-control); height: var(--kp-control); font-size: var(--kp-text-base); border-radius: .5rem; }
+.kp-dropzone {
+  border: 1.5px dashed #C7D2C9;
+  border-radius: .875rem;
+  background: var(--kp-santan);
+}
+.kp-dropzone-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: .625rem;
+  background: #fff;
+  border: 1px solid var(--kp-line);
+  color: rgba(24, 33, 29, .22);
+  font-size: 2.5rem;
+}
+.kp-step {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: var(--kp-text-sm);
+  font-weight: 600;
+  color: rgba(24, 33, 29, .5);
+}
+.kp-step-num {
+  display: grid;
+  place-items: center;
+  width: var(--kp-control-sm);
+  height: var(--kp-control-sm);
+  border-radius: 50%;
+  border: 1.5px solid var(--kp-line);
+  background: #fff;
+  font-weight: 700;
+}
+.kp-step-done .kp-step-num { background: var(--kp-pandan-100); border-color: var(--kp-pandan-100); color: var(--kp-pandan-700); }
+.kp-step-active { color: var(--kp-ink); }
+.kp-step-active .kp-step-num { background: var(--kp-pandan-900); border-color: var(--kp-pandan-900); color: #fff; }
+.kp-step-line { flex: 1 1 auto; height: 1px; background: var(--kp-line); min-width: 1.5rem; }
+.kp-tag-low { background: var(--kp-kunyit-100); color: #7A5308; }
+.kp-tag-off { background: var(--kp-santan); color: rgba(24, 33, 29, .55); border: 1px solid var(--kp-line); }
+.kp-handle { color: rgba(24, 33, 29, .3); cursor: grab; }
+.kp-input-narrow { max-width: 7rem; }
