@@ -464,8 +464,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ===== SELESAI =====
   const doneModal = bootstrap.Modal.getOrCreateInstance($('doneModal'));
-  let donePaper = null;
+  let doneId = null;
   async function showDone(sale) {
+    doneId = sale.id;
     $('doneReceiptNo').textContent = sale.receipt_no;
     const hasChange = sale.change_amount !== null && sale.change_amount !== undefined;
     $('doneChangeBox').classList.toggle('d-none', !hasChange);
@@ -473,9 +474,14 @@ document.addEventListener('DOMContentLoaded', () => {
     $('doneReceipt').replaceChildren();
     doneModal.show();
     const res = await KP.get('../api/cashier/receipt.php?id=' + encodeURIComponent(sale.id));
-    if (res.ok) donePaper = KPReceipt.render($('doneReceipt'), res.data);
+    if (res.ok) KPReceipt.render($('doneReceipt'), res.data);
   }
-  $('printReceipt').addEventListener('click', () => KPReceipt.print(donePaper));
+  // Cetak dari pelayan (print/receipt.php dalam iframe tersembunyi) — dikongsi
+  // mod runcit & kedai makan. Cetakan kedua resit sama keluar sebagai SALINAN.
+  $('printReceipt').addEventListener('click', async () => {
+    if (doneId === null) return;
+    if (!(await KPPrint.receipt(doneId))) notify(T.print_failed);
+  });
 
   // ===== MOD RUNCIT: medan imbas & fokus =====
   if (retail) {

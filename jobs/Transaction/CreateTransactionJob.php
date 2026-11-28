@@ -100,8 +100,8 @@ class CreateTransactionJob
 
             $item = $db->prepare(
                 'INSERT INTO transaction_items (vendor_id, transaction_id, order_item_id, product_id, product_name, icon,
-                    base_price, unit_price, promotion_id, promotion_name, discount_amount, qty, line_total, variant_label)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                    base_price, unit_price, promotion_id, promotion_name, discount_amount, qty, line_total, variant_label, is_tax_exempt)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
             );
             $option = $db->prepare(
                 'INSERT INTO transaction_item_options (vendor_id, item_id, group_name, option_label, price_delta)
@@ -112,7 +112,7 @@ class CreateTransactionJob
                 $item->execute([
                     $this->vendorId, $txnId, $l['order_item_id'] ?? null, $l['product_id'], $l['product_name'], $l['icon'],
                     $l['base_price'], $l['unit_price'], $l['promotion_id'], $l['promotion_name'], $l['discount_amount'],
-                    $l['qty'], $l['line_total'], $l['variant_label'],
+                    $l['qty'], $l['line_total'], $l['variant_label'], empty($l['is_tax_exempt']) ? 0 : 1,
                 ]);
                 $itemId = (int) $db->lastInsertId();
                 foreach ($l['options'] as $o) {

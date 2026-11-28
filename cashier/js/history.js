@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const errorBox = $('historyError');
   let offset = 0;
   let activeId = null;
-  let paper = null;
   let timer = null;
 
   function query() {
@@ -65,11 +64,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!res.ok) { KP.showAlert(errorBox, res.error); return; }
     $('previewTitle').textContent = res.data.receipt_no;
     $('previewSub').textContent = fmt(T.preview, { width: res.data.paper_width });
-    paper = KPReceipt.render($('previewBody'), res.data);
+    KPReceipt.render($('previewBody'), res.data);
     $('reprint').disabled = false;
   }
 
-  $('reprint').addEventListener('click', () => KPReceipt.print(paper));
+  // Cetak semula melalui print/receipt.php: pelayan menanda SALINAN jika resit sudah pernah dicetak
+  $('reprint').addEventListener('click', async () => {
+    if (activeId === null) return;
+    if (!(await KPPrint.receipt(activeId))) KP.showAlert(errorBox, T.print_failed);
+  });
   $('historyMore').addEventListener('click', () => load(true));
   document.querySelectorAll('input[name="txnFilter"]').forEach((r) => r.addEventListener('change', () => load(false)));
   $('historySearch').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(false), 300); });

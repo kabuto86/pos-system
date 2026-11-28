@@ -167,8 +167,9 @@ function seedOutletHistory(PDO $db, int $vendorId, int $outletId, string $vendor
             $db->prepare(
                 "INSERT INTO transactions (vendor_id, outlet_id, receipt_no, business_day, type, terminal_id, shift_id, user_id,
                     order_type, table_label, takeaway_no, subtotal, tax_rate, tax, discount_tax_mode, total,
-                    payment_method_id, cash_received, change_amount, status, void_reason, voided_at, voided_by, created_at)
-                 VALUES (?, ?, ?, ?, 'sale', ?, ?, ?, ?, ?, ?, ?, ?, ?, 'after_tax', ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                    payment_method_id, cash_received, change_amount, status, void_reason, voided_at, voided_by,
+                    print_count, printed_at, created_at)
+                 VALUES (?, ?, ?, ?, 'sale', ?, ?, ?, ?, ?, ?, ?, ?, ?, 'after_tax', ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)"
             )->execute([
                 $vendorId, $outletId, $receiptNo, $day, $terminal['id'], $shiftId, $cashier['id'],
                 $orderType, $tableLabel, $takeaway, $subtotal, $taxRate, $tax, $total,
@@ -177,6 +178,7 @@ function seedOutletHistory(PDO $db, int $vendorId, int $outletId, string $vendor
                 $isVoid ? 'Salah tekan item' : null,
                 $isVoid ? date('Y-m-d H:i:s', strtotime($time) + 300) : null,
                 $isVoid ? $cashier['id'] : null,
+                $time, // sejarah: resit asal sudah dicetak semasa jualan -> cetak semula = SALINAN
                 $time,
             ]);
             $transactionId = (int) $db->lastInsertId();
@@ -198,11 +200,11 @@ function seedOutletHistory(PDO $db, int $vendorId, int $outletId, string $vendor
 
                 $db->prepare(
                     'INSERT INTO transaction_items (vendor_id, transaction_id, order_item_id, product_id, product_name, icon,
-                        base_price, unit_price, qty, line_total, variant_label)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                        base_price, unit_price, qty, line_total, variant_label, is_tax_exempt)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
                 )->execute([
                     $vendorId, $transactionId, $orderItemId, $l['id'], $l['name'], $l['icon'],
-                    $l['price'], $l['unit'], $l['qty'], $l['line_total'], $l['label'],
+                    $l['price'], $l['unit'], $l['qty'], $l['line_total'], $l['label'], (int) $l['is_tax_exempt'],
                 ]);
                 $transactionItemId = (int) $db->lastInsertId();
 

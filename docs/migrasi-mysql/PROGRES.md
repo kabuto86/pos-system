@@ -4,9 +4,9 @@
 > satu-satunya sumber kebenaran tentang di mana kerja terhenti.
 > Baca [PELAN.md](PELAN.md) untuk keputusan reka bentuk.
 
-**Status keseluruhan:** Session 1A & 1B siap · Session 2 sedang berjalan · Fasa 1 hingga 4 siap
-**Fasa terakhir siap:** Fasa 4 — Barcode & carian (28 Nov 2026)
-**Fasa seterusnya:** Fasa 5 — Resit termal (Session 2, mockup pusingan 3 sudah dipersetujui)
+**Status keseluruhan:** Session 1A & 1B siap · Session 2 sedang berjalan · Fasa 1 hingga 5 siap
+**Fasa terakhir siap:** Fasa 5 — Resit termal (28 Nov 2026)
+**Fasa seterusnya:** Fasa 6 — Admin kedai: katalog (Session 2, mockup pusingan 3 sudah dipersetujui)
 
 ### Semakan kesediaan — 26 Ogos 2026 (mesin pejabat)
 
@@ -461,23 +461,23 @@ baharu, tiada masalah popup blocker.
 
 **Senarai kerja**
 
-- [ ] `print/receipt.php` — dijana pelayan melalui `GetReceiptJob`
-- [ ] **Semak `vendor_id` sebelum papar resit** — halaman ini menerima id
+- [x] `print/receipt.php` — dijana pelayan melalui `GetReceiptJob`
+- [x] **Semak `vendor_id` sebelum papar resit** — halaman ini menerima id
       dalam URL, jadi ia sasaran kebocoran paling jelas dalam sistem
-- [ ] `css/receipt-58mm.css` — `@page { size: 58mm auto; margin: 0 }`, 9pt monospace
-- [ ] `css/receipt-80mm.css` — sama, 80mm, 10pt
-- [ ] `print/receipt.php` baca `paper_width` dari `settings` (tindihan kedai
+- [x] `css/receipt-58mm.css` — `@page { size: 58mm auto; margin: 0 }`, 9pt monospace
+- [x] `css/receipt-80mm.css` — sama, 80mm, 10pt
+- [x] `print/receipt.php` baca `paper_width` dari `settings` (tindihan kedai
       dahulu, kemudian lalai vendor) dan muatkan **satu** fail CSS yang sepadan.
       Nilai selain `58`/`80` → jatuh balik ke `58`
-- [ ] **Buang emoji dari resit bercetak** — tapis nama produk, variasi dan
+- [x] **Buang emoji dari resit bercetak** — tapis nama produk, variasi dan
       nota dalam `GetReceiptJob` (mod cetak). Rapikan ruang berganda dan ruang
       di hujung selepas emoji dibuang. Skrin juruwang **kekal** papar emoji
-- [ ] `cashier/js/print.js` — cetak melalui iframe tersembunyi
-- [ ] Luaskan `GetReceiptJob` — nama kedai, alamat, juruwang, kaunter, footer
+- [x] `cashier/js/print.js` — cetak melalui iframe tersembunyi
+- [x] Luaskan `GetReceiptJob` — nama kedai, alamat, juruwang, kaunter, footer
       (dari `settings` vendor), **jenis pesanan, nombor meja / take-away**
-- [ ] Tandaan resit: **SALINAN** / **BATAL** / **PEMULANGAN** (BATAL, bukan VOID — keputusan Sufi 28 Nov 2026)
-- [ ] **Buang** blok `@media print` lama dari `css/style.css`
-- [ ] Dokumen langkah tetapan printer Windows
+- [x] Tandaan resit: **SALINAN** / **BATAL** / **PEMULANGAN** (BATAL, bukan VOID — keputusan Sufi 28 Nov 2026)
+- [x] **Buang** blok `@media print` lama dari `css/style.css`
+- [x] Dokumen langkah tetapan printer Windows — `docs/receipt-printer-setup.md`
 
 > Fail `.css` berasingan, bukan `style="..."` — peraturan "jangan inline CSS"
 > masih dipatuhi. Bootstrap memang tidak menyediakan `@page size`.
@@ -515,20 +515,20 @@ juruwang boleh cetak resit kedua dan serahkan sebagai asal.
 
 **Cara pengesahan**
 
-- [ ] `page.emulateMedia({ media: 'print' })` → ukur lebar sebenar `body`.
+- [x] `page.emulateMedia({ media: 'print' })` → ukur lebar sebenar `body`.
       Mesti 58mm (~219px pada 96dpi), bukan lebih
-- [ ] Tiada limpahan mendatar — teks tidak terpotong di tepi
-- [ ] **Kes terburuk dari data sebenar**: `Nasi Lemak` +
+- [x] Tiada limpahan mendatar — teks tidak terpotong di tepi
+- [x] **Kes terburuk dari data sebenar**: `Nasi Lemak` +
       `Rendang daging, Extra pedas, Telur mata, Sambal extra` — 48 aksara
       pada lebar 32 aksara. Mesti membalut, bukan terpotong
-- [ ] Cetak ke PDF → 1 halaman, tiada halaman kosong di hujung
-- [ ] Ulang untuk 58mm dan 80mm
-- [ ] **Lebar ikut tetapan**: seed KEDAI01 = 58, satu kedai KEDAI02 tindih
+- [x] Cetak ke PDF → 1 halaman, tiada halaman kosong di hujung
+- [x] Ulang untuk 58mm dan 80mm
+- [x] **Lebar ikut tetapan**: seed KEDAI01 = 58, satu kedai KEDAI02 tindih
       ke 80 → resit kedua-duanya keluar pada lebar masing-masing tanpa ubah kod
-- [ ] **Tiada emoji pada resit**: `🍛 Nasi Lemak` → `Nasi Lemak` (tiada ruang
+- [x] **Tiada emoji pada resit**: `🍛 Nasi Lemak` → `Nasi Lemak` (tiada ruang
       di depan); produk yang namanya emoji sahaja tidak tinggal baris kosong
-- [ ] Cari bait `F0 9F` dalam HTML resit yang dijana → **tiada**
-- [ ] **KEDAI02 cuba buka resit KEDAI01 melalui URL → ditolak**
+- [x] Cari bait `F0 9F` dalam HTML resit yang dijana → **tiada**
+- [x] **KEDAI02 cuba buka resit KEDAI01 melalui URL → ditolak**
 
 **Sufi kena sahkan sekali dengan printer sebenar.** Kod boleh dipastikan
 betul, tetapi hanya kertas sebenar membuktikan driver berkelakuan seperti
@@ -552,6 +552,53 @@ dijangka.
       (58/80). Lalai vendor, boleh ditindih per kedai. Nilai seed: `58`.
       UI tetapan dibina di Fasa 13; sebelum itu nilai datang dari seed
 - [x] **Emoji pada resit bercetak — buang.** Kekal pada skrin
+
+> **Hasil Fasa 5 (28 Nov 2026).** MariaDB 10.11 + PHP 8.3 (`PHP_CLI_SERVER_WORKERS=4`).
+> curl: **106 semakan lulus, 0 gagal** — `tests/phase5/run.sh` (halaman cetak 80,
+> kebocoran 26). Playwright `tests/phase5/browser.js`: **49 lulus** — KEDAI01 runcit imbas →
+> bayar → Cetak: `print()` dipanggil **dalam iframe** `#printFrame` (`visually-hidden`), URL
+> skrin POS tidak berubah, cetakan pertama asal, kedua **SALINAN**, satu iframe dikongsi,
+> fokus kembali ke medan imbas; sejarah → cetak semula = SALINAN + nota "oleh Ali, Kaunter 1".
+> Halaman cetak dalam `emulateMedia('print')`: body **219px** (58mm) / **302px** (80mm),
+> tiada limpahan mendatar, kes terburuk `Rendang daging, Extra pedas, Telur mata, Sambal extra`
+> membalut ≥ 2 baris pada kedua-dua lebar, PDF **1 halaman** (saiz `@page` CSS dan saiz kertas
+> pemacu 58/80mm × 297mm; lebar halaman PDF 164pt / 227pt), tiada emoji, tiada ralat konsol.
+> Lebar ikut tetapan tanpa ubah kod: KEDAI01 58 · KEDAI02 Bangi 58 (lalai vendor) · Kajang 80
+> (tindihan); nilai `100` → 58; lalai vendor 80 tanpa tindihan → kedua-dua kedai 80.
+> Regresi: Fasa 2 **98/98**, Fasa 3 **135/135** + pelayar **29/29**, Fasa 4 **70/70** + pelayar
+> **55/55** (`fresh --demo` antara suite).
+> Kebocoran KEDAI01 ⇄ KEDAI02 melalui `print/receipt.php?id=`: juruwang & admin vendor lain,
+> Kajang → resit Bangi, `vendor_id`/`outlet_id` dalam URL → **404 dengan mesej sama** seperti id
+> tidak wujud, tiada nama kedai/produk dalam jawapan, `print_count` & `activity_logs` tidak
+> disentuh. Tanpa sesi → 401, waiter → 403, `Sec-Fetch-Site: cross-site` → 403.
+>
+> **Fail baharu:** `print/receipt.php` · `cashier/js/print.js` · `core/Emoji.php` ·
+> `jobs/Transaction/RecordReceiptPrintJob.php` · migrasi `008_receipt_print.sql`
+> (`transactions.print_count`, `printed_at`; `transaction_items.is_tax_exempt` — tiada jadual
+> baharu) · `docs/receipt-printer-setup.md` · `tests/phase5/`. Diubah: `GetReceiptJob` (kaunter,
+> jenis pesanan, nota item, tanda *, resit asal untuk pemulangan, mod cetak tanpa emoji),
+> `CreateTransactionJob` + seed sejarah (salin `is_tax_exempt`; sejarah demo `print_count = 1`),
+> `cashier/js/receipt.js` (pratonton skrin ikut susun atur baharu; `KPReceipt.print` dibuang),
+> `#printArea` dibuang dari `cashier/index.php` & `history.php`, `@media print` dibuang dari
+> `css/style.css` & `css/receipt.css`. Terjemahan: VOID → **BATAL** (resit, sejarah, syif),
+> "No. Resit", "Jenis", SALINAN / PEMULANGAN / DIPULANGKAN / Resit asal.
+>
+> **Yang perlu diketahui Fasa 6 dan seterusnya:**
+> - Cetak apa-apa resit: `KPPrint.receipt(id, '..')` (muat `cashier/js/print.js`) → pulang
+>   `false` jika halaman ralat (tidak dicetak). Admin Fasa 11 guna halaman sama; ia menapis
+>   `Auth::outletId()` (kedai dipilih admin).
+> - **Setiap paparan `print/receipt.php` = satu cetakan** (`Cache-Control: no-store`). Untuk
+>   pratonton skrin guna `api/cashier/receipt.php` (tidak dikira).
+> - `Emoji::strip()` untuk semua output kertas — **slip dapur Fasa 9C wajib guna**.
+> - **Fasa 9C:** slip dapur ikut corak sama (`print/kitchen-slip.php`, satu CSS ikut
+>   `paper_width`, iframe tersembunyi). `print.js` boleh ditambah `KPPrint.slip()`.
+> - **Fasa 10:** resit papar satu baris "Diskaun" (`transactions.discount`) + baris promosi
+>   per item di bawah item. Promosi peringkat bil tiada baris berasingan lagi — tambah jika perlu.
+> - **Fasa 11:** void → tandaan BATAL sudah dipapar (`status = void`, `void_reason`, `voided_by`);
+>   refund → tandaan PEMULANGAN, `Resit asal` dari `ref_transaction_id`, baris item negatif,
+>   "DIPULANGKAN". Sebab/pelulus pemulangan belum ada lajur — tambah bersama `RefundTransactionJob`.
+> - **Fasa 13:** UI `paper_width` (58/80) — nilai lain sudah jatuh balik ke 58.
+> - Sufi masih perlu mengesahkan sekali dengan pencetak sebenar (`docs/receipt-printer-setup.md`).
 
 ### Fasa 6 — Admin kedai: katalog
 - [ ] Rangka `admin/` — login, sidebar, semak peranan **dan vendor** pada
@@ -1041,3 +1088,11 @@ dari rumah.**
 | 28 Nov 2026 | Medan imbas dikosongkan sebaik Enter (sebelum jawapan pelayan); fokus dipulangkan pada `hide.bs.modal` | Imbasan laju berturut-turut tidak bercampur / hilang semasa animasi modal |
 | 28 Nov 2026 | Baris "imbasan terakhir" dibuang → panel papar baris terakhir dalam troli | Panel tidak kosong selagi troli berisi |
 | 28 Nov 2026 | `tests/phase3/browser.js` dipindah ke KEDAI02 Bangi | KEDAI01 kini mod runcit (tiada jubin); aliran jubin kekal diuji pada kedai makan |
+| 28 Nov 2026 | **SALINAN ditentukan pelayan**: `transactions.print_count` dinaikkan secara atomik (`LAST_INSERT_ID(expr)`) setiap paparan `print/receipt.php`; cetakan ≥ 2 = SALINAN, direkod `activity_logs` `receipt.reprint`. Migrasi 008 (lajur sahaja, 39 jadual kekal) | Keperluan audit: parameter URL/JS boleh dipalsukan. Pratonton skrin (API) tidak dikira. Resit sejarah demo bermula `print_count = 1` |
+| 28 Nov 2026 | Resit BATAL dicetak semula → kotak **BATAL sahaja**, bukan SALINAN | BATAL sudah bermaksud "bukan resit jualan"; dua kotak mengelirukan |
+| 28 Nov 2026 | `transaction_items.is_tax_exempt` (salinan gambaran); tanda `*` + "SST 6% (*)" + "* barang bercukai" **hanya** bila resit bercampur barang bercukai & dikecualikan dan cukai > 0 | Ikut mockup: 58mm runcit bertanda, 80mm (semua bercukai) tiada tanda |
+| 28 Nov 2026 | Chrome mengabaikan `@page { size: 58mm auto }` (PDF jatuh ke Letter) — CSS dikekalkan, saiz kertas datang dari pemacu (perangkap 1). PDF diuji dua cara: saiz CSS dan kertas pemacu 58/80mm × 297mm | `auto` untuk ketinggian tidak sah dalam spesifikasi; tiada cara CSS tulen untuk tinggi ikut kandungan tanpa inline CSS |
+| 28 Nov 2026 | Halaman cetak: 401/403/404 sebagai HTML ringkas (bukan redirect ke log masuk dalam iframe); `Sec-Fetch-Site: cross-site` → 403 | Halaman GET yang menaikkan kiraan cetak tidak boleh dicetuskan dari laman lain |
+| 28 Nov 2026 | Nama produk emoji sahaja → "Barang" pada kertas; variasi/nota emoji sahaja → tiada baris | Baris item tetap perlu nama; baris sub kosong membazir kertas |
+| 28 Nov 2026 | Baris "Caj perkhidmatan" dipapar untuk dine-in walaupun 0.00 (ikut mockup 80mm); baris Diskaun hanya jika > 0 (mockup "-0.00" tidak diikut) | "Diskaun -0.00" tiada makna kepada pelanggan |
+| 28 Nov 2026 | Teks VOID → BATAL juga pada sejarah & laporan syif (`history.void`, `shift.voids`, `transaction.void`); Inggeris kekal VOID | Keputusan Sufi pusingan 3 meliputi teks paparan, bukan resit sahaja |

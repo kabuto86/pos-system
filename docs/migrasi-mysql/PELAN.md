@@ -501,8 +501,12 @@ subtotal, tax_rate, tax, **service_charge**, **packaging_fee**,
 **discount_tax_mode** ENUM(before_tax/after_tax),
 total, payment_method_id(FK),
 cash_received, change_amount, status ENUM(paid/void),
-void_reason, voided_at, voided_by, created_at
+void_reason, voided_at, voided_by, **print_count**, **printed_at**, created_at
 · UNIQUE(outlet_id, receipt_no)
+
+> `print_count` / `printed_at` (migrasi 008, Fasa 5): setiap paparan
+> `print/receipt.php` dikira secara atomik. Cetakan pertama = asal, seterusnya
+> = **SALINAN** — keputusan pelayan, bukan parameter URL (keperluan audit).
 
 > `service_charge` dan `packaging_fee` disediakan sekarang dengan nilai **0**.
 > Menambah lajur pada jadual yang sudah ada jutaan baris — merentas semua
@@ -512,7 +516,7 @@ void_reason, voided_at, voided_by, created_at
 order_item_id(FK, nullable), product_id,
 **product_name**, **icon**, **base_price**, **unit_price**,
 **promotion_id**, **promotion_name**, **discount_amount**,
-qty, line_total, variant_label, refunded_qty
+qty, line_total, variant_label, **is_tax_exempt**, refunded_qty
 
 **`transaction_item_options`** — id, **vendor_id**, item_id(FK),
 **group_name**, **option_label**, **price_delta**
@@ -1201,7 +1205,7 @@ claude-learn1/
 │   │                AdvanceTicketJob · ClaimTicketPrintJob · CancelTicketItemJob
 │   ├── Cart/        CalculateCartJob · ValidateStockJob
 │   ├── Transaction/ CreateTransactionJob · MergeBillJob · SplitBillJob
-│   │                ListTransactionsJob · GetReceiptJob
+│   │                ListTransactionsJob · GetReceiptJob · RecordReceiptPrintJob
 │   │                VoidTransactionJob · RefundTransactionJob
 │   ├── Stock/       DeductStockJob · RestoreStockJob · AdjustStockJob
 │   │                ListStockMovementsJob
@@ -1228,11 +1232,12 @@ claude-learn1/
 ├── uploads/        products/{vendor_id}/ (.gitignore isinya)
 ├── assets/img/     product-default.png
 ├── lang/           ms.php · en.php (cache terjemahan, dijana dari DB)
-├── css/            style.css · receipt.css (58 & 80 dalam satu fail, kelas .kp-receipt-58 / -80)
+├── css/            style.css · theme.css · receipt.css (pratonton skrin)
+│                   · receipt-58mm.css / receipt-80mm.css (halaman cetak, satu dimuat ikut paper_width)
 ├── vendor/bootstrap/
 └── database/       lihat 15.2
     ├── migrate.php          pelari CLI — up · status · seed · fresh · dump
-    ├── migrations/          001_platform.sql … 007_operations.sql
+    ├── migrations/          001_platform.sql … 008_receipt_print.sql
     ├── seeds/core/          wajib di semua persekitaran (modul, bahasa)
     ├── seeds/demo/          data demo — dev sahaja (pelan, vendor, produk)
     └── schema.sql           JANA oleh `migrate.php dump` — rujukan, jangan sunting

@@ -35,6 +35,7 @@ $text = [
     'cash_short'     => t('payment.cash_short'),
     'decrease'       => t('pos.decrease'),
     'increase'       => t('pos.increase'),
+    'print_failed'   => t('receipt.print_failed'),
     'mode'           => $retail ? 'retail' : 'counter',
 ];
 if ($retail) {
@@ -155,9 +156,6 @@ View::head(t('pos.title'), '..', ['css/receipt.css']);
   </div>
 </div>
 
-<!-- Kawasan cetak: hanya resit dicetak -->
-<div class="d-none d-print-block" id="printArea"></div>
-
 <div class="toast-container position-fixed bottom-0 start-0 p-3 d-print-none">
 <?php if ($retail): ?>
   <!-- Barcode tidak dijumpai — medan dikosongkan, fokus kekal di medan imbas -->
@@ -177,4 +175,4 @@ View::head(t('pos.title'), '..', ['css/receipt.css']);
 </div>
 
 <script type="application/json" id="posText"><?= json_encode($text, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
-<?php View::foot($retail ? ['js/receipt.js', 'js/scan.js', 'js/pos.js'] : ['js/receipt.js', 'js/pos.js']);
+<?php View::foot($retail ? ['js/receipt.js', 'js/print.js', 'js/scan.js', 'js/pos.js'] : ['js/receipt.js', 'js/print.js', 'js/pos.js']);

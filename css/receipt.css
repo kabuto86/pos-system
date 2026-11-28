@@ -22,23 +22,13 @@
 .kp-receipt-row > :last-child { text-align: right; white-space: nowrap; }
 .kp-receipt-sub { padding-left: 2ch; }
 .kp-receipt-total { font-weight: 700; font-size: 1.35em; }
-.kp-receipt-void { text-align: center; font-weight: 700; font-size: 1.5em; border: 2px solid #000; margin: .4em 0; }
 
 /* Pratonton di skrin: kertas terapung di atas latar */
 .kp-receipt-paper { box-shadow: 0 .75rem 2rem rgba(14, 51, 38, .14); }
 
-@media print {
-  @page { margin: 0; }
-  body { background: #fff; }
-  .kp-receipt-paper { box-shadow: none; }
-}
-
-/* Cetak dari skrin kaunter: hanya #printArea (d-print-block) kelihatan */
-@media print {
-  .modal-backdrop { display: none; }
-  .kp-receipt-paper { margin: 0; }
-}
-
-/* Tandaan resit (Fasa 5): SALINAN / BATAL / PEMULANGAN — kotak sama seperti .kp-receipt-void */
+/* Tandaan resit (Fasa 5): BATAL / PEMULANGAN pada pratonton skrin.
+   Cetakan sebenar: print/receipt.php + css/receipt-58mm.css / -80mm.css */
+/* .kp-receipt-void: hanya untuk mockup pusingan 2 (receipt/index.html) */
+.kp-receipt-void { text-align: center; font-weight: 700; font-size: 1.5em; border: 2px solid #000; margin: .4em 0; }
 .kp-receipt-mark { text-align: center; font-weight: 700; font-size: 1.35em; border: 2px solid #000; margin: .4em 0; letter-spacing: .15em; }
 .kp-receipt-note { text-align: center; font-size: .9em; }

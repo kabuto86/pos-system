@@ -38,7 +38,8 @@ const check = (name, actual, expected) => {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error' && !/404 \(Not Found\)/.test(m.text())) errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.addInitScript(() => { window.print = () => { window.__printed = (window.__printed || 0) + 1; }; });
+  // Fasa 5: print() dipanggil dalam iframe cetak -> kira pada tetingkap atas
+  await page.addInitScript(() => { window.print = () => { window.top.__printed = (window.top.__printed || 0) + 1; }; });
   // Fokus dipulangkan secara tak segerak (setTimeout / shown.bs.modal): tunggu sehingga 2s
   const focused = async (want) => {
     if (want) await page.waitForFunction((id) => document.activeElement && document.activeElement.id === id, want, { timeout: 2000 }).catch(() => {});
