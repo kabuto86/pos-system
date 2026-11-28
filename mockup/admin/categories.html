@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KedaiPOS — Kategori</title>
+<link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../../vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+<!-- Fasa 6 — admin/categories.php. Seret pemegang untuk susun (sort_order).
+     Lajur "Hantar ke dapur" hanya muncul jika modul kitchen aktif —
+     KEDAI01 runcit pelan Asas, jadi tersembunyi di sini. -->
+
+<div class="d-flex min-vh-100">
+
+  <!-- SIDEBAR: modul Meja tersembunyi — KEDAI01 runcit, pelan Asas -->
+  <div class="kp-side-wrap flex-shrink-0">
+  <aside class="offcanvas-lg offcanvas-start kp-side h-100" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header">
+      <span class="kp-brand">KedaiPOS</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-3 pb-3">
+      <div class="d-none d-lg-flex align-items-center gap-2 px-2 pt-4 pb-3">
+        <span class="kp-brand">KedaiPOS</span>
+        <span class="kp-mockup-tag">Mockup</span>
+      </div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-pie fa-fw"></i>Ringkasan hari ini</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-chart-line fa-fw"></i>Laporan</a>
+      </nav>
+      <div class="kp-side-group">Jualan</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="products.html"><i class="fa-solid fa-box fa-fw"></i>Produk</a>
+        <a class="nav-link active" href="categories.html" aria-current="page"><i class="fa-solid fa-layer-group fa-fw"></i>Kategori</a>
+        <a class="nav-link" href="variations.html"><i class="fa-solid fa-sliders fa-fw"></i>Pilihan &amp; variasi</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-tags fa-fw"></i>Promosi</a>
+      </nav>
+      <div class="kp-side-group">Operasi</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked fa-fw"></i>Stok</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-receipt fa-fw"></i>Transaksi</a>
+      </nav>
+      <div class="kp-side-group">Kedai</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-users fa-fw"></i>Kakitangan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-cash-register fa-fw"></i>Kaunter &amp; peranti</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-gear fa-fw"></i>Tetapan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-credit-card fa-fw"></i>Langganan</a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+
+  <div class="flex-grow-1 min-w-0">
+
+    <header class="d-flex align-items-center gap-2 px-3 px-lg-5 pt-4 pb-2">
+      <button class="btn btn-light kp-btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <span class="kp-chip"><i class="fa-solid fa-store"></i>Kedai Runcit Maju Jaya, Kedai Utama</span>
+      <div class="ms-auto dropdown">
+        <button class="btn btn-light kp-pill dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-regular fa-user"></i>Puan Rosnah
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#"><i class="fa-regular fa-id-card fa-fw"></i>Profil</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-language fa-fw"></i>Bahasa: Melayu</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-arrow-right-from-bracket fa-fw"></i>Log keluar</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="px-3 px-lg-5 pb-5">
+      <div class="d-flex flex-wrap align-items-end gap-3 mt-2 mb-4">
+        <div class="me-auto">
+          <h1 class="h2 fw-bold mb-1">Kategori</h1>
+          <p class="text-body-secondary mb-0">Susunan di sini ialah susunan tab di skrin juruwang.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <section class="kp-panel">
+            <div class="table-responsive">
+              <table class="table kp-table-clean table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th class="text-center">Susun</th>
+                    <th>Nama</th>
+                    <th class="text-end">Produk</th>
+                    <th class="text-end">Aktif</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody class="kp-num">
+                  <tr>
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td class="fw-semibold">Barang kering</td>
+                    <td class="text-end">412</td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Sunting"><i class="fa-solid fa-pen"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td class="fw-semibold">Minuman</td>
+                    <td class="text-end">236</td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Sunting"><i class="fa-solid fa-pen"></i></button></td>
+                  </tr>
+                  <tr class="table-active">
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td class="fw-semibold">Sarapan <span class="kp-tag kp-tag-paid ms-1">Sedang disunting</span></td>
+                    <td class="text-end">97</td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Sunting"><i class="fa-solid fa-pen"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td class="fw-semibold">Kebersihan</td>
+                    <td class="text-end">188</td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Sunting"><i class="fa-solid fa-pen"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td class="fw-semibold">Segar</td>
+                    <td class="text-end">24</td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Sunting"><i class="fa-solid fa-pen"></i></button></td>
+                  </tr>
+                  <tr class="kp-txn-void">
+                    <td class="text-center"><i class="fa-solid fa-grip-vertical kp-handle" aria-label="Seret untuk susun"></i></td>
+                    <td class="fw-semibold">Barang perayaan</td>
+                    <td class="text-end">31</td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" aria-label="Aktif"></div></td>
+                    <td class="text-end"><button class="btn btn-light btn-sm kp-btn-icon" aria-label="Sunting"><i class="fa-solid fa-pen"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="small text-body-secondary px-4 py-3 border-top">Kategori tidak aktif disorok dari skrin juruwang; produknya kekal tetapi tidak boleh dijual sehingga diaktifkan semula.</div>
+          </section>
+        </div>
+
+        <div class="col-xl-4 d-flex flex-column gap-4">
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-3">Sunting kategori</h2>
+            <label for="catName" class="form-label">Nama</label>
+            <input type="text" class="form-control mb-3" id="catName" value="Sarapan">
+            <div class="form-check form-switch mb-4">
+              <input class="form-check-input" type="checkbox" role="switch" id="catActive" checked>
+              <label class="form-check-label ms-2" for="catActive">Aktif</label>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-light text-danger me-auto" disabled title="Kategori masih ada 97 produk"><i class="fa-regular fa-trash-can"></i>Padam</button>
+              <button class="btn btn-light">Batal</button>
+              <button class="btn btn-primary">Simpan</button>
+            </div>
+            <div class="form-text">Hanya kategori kosong boleh dipadam. Pindahkan 97 produk dahulu.</div>
+          </section>
+
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-3">Kategori baharu</h2>
+            <div class="d-flex gap-2">
+              <input type="text" class="form-control" placeholder="Contoh: Makanan haiwan" aria-label="Nama kategori baharu">
+              <button class="btn btn-primary text-nowrap"><i class="fa-solid fa-plus"></i>Tambah</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

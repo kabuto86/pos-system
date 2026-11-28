@@ -6,7 +6,7 @@
 
 **Status keseluruhan:** Session 1A & 1B siap · Fasa 1 hingga 3 siap
 **Fasa terakhir siap:** Fasa 3 — POS kaunter, jualan penuh (28 Nov 2026)
-**Fasa seterusnya:** Fasa 4 — Barcode & carian (Session 2 — **mockup Session 2 perlu dipersetujui dahulu**)
+**Fasa seterusnya:** Fasa 4 — Barcode & carian (Session 2 — **mockup pusingan 3 sedia, menunggu persetujuan Sufi**)
 
 ### Semakan kesediaan — 26 Ogos 2026 (mesin pejabat)
 
@@ -99,6 +99,46 @@ HTML statik dalam `mockup/`, Bootstrap sahaja, data palsu. Buka di
 - [x] Pemilih kedai + daftar peranti (`auth/outlet.html`) · buka/tutup syif (`cashier/shift.html`)
 - [x] Modal variasi (`cashier/index.html`) · sejarah + void (`cashier/history.html`) · resit 58mm, 80mm & void (`receipt/index.html`, `css/receipt.css`)
 - [x] **Sufi setuju pusingan 2** sebelum Fasa 1 dimulakan (17 Nov 2026)
+
+**Pusingan 3 — skrin Session 2** (sebelum Fasa 4 dimulakan, 28 Nov 2026)
+
+Screenshot (deviceScaleFactor 2) dalam `mockup/screenshots/pusingan-3/`.
+
+- [x] Juruwang mod runcit (`cashier/retail.html`): **troli besar sebagai kawasan
+      utama (tiada jubin)**, medan imbas sentiasa berfokus, carian nama / barcode / SKU
+      dengan senarai hasil, toast barcode tidak dijumpai, baris baru diimbas berkilat,
+      panel "imbasan terakhir", modal pilihan dibuka bila produk bervariasi diimbas
+      (`01`–`03`). Tiada segmen jenis pesanan / pesanan meja / sepanduk QR
+- [x] Resit termal & tandaan (`receipt/thermal.html`): 58mm asal, 80mm dine-in
+      (variasi 48 aksara membalut), SALINAN, BATAL, PEMULANGAN, langkah tetapan
+      pencetak Windows (`04`)
+- [x] Halaman cetak tanpa Bootstrap (`print/receipt-58.html`, `print/receipt-80.html`)
+      dengan `css/receipt-58mm.css` / `css/receipt-80mm.css` — lebar cetak 219px / 302px,
+      tiada limpahan, PDF 1 halaman (`05`, `06`)
+- [x] Admin: senarai produk (`07`), tambah/sunting produk + harga & stok setiap kedai
+      + ralat barcode berulang (`08`), import CSV langkah semak (`09`), kategori (`10`),
+      pilihan & variasi halaman penuh, kod dikunci (`11`), produk tidak dijumpai — mesej sama untuk
+      vendor lain / tidak wujud (`12`), dashboard stok rendah ikut `min_stock` (`13`)
+- [x] **Sufi setuju pusingan 3** (28 Nov 2026)
+
+**Keputusan Sufi atas soalan pusingan 3 (28 Nov 2026)**
+
+> Jawapan pertama Sufi (jubin kekal, VOID, kod tidak dikunci) ditarik balik pada
+> hari yang sama; Sufi memilih cadangan penyelaras. Senarai di bawah ialah yang muktamad.
+
+- [x] Mod runcit: **troli/senarai besar sebagai kawasan utama, bukan jubin** —
+      kedai runcit kebanyakannya mengimbas; barang tanpa barcode dicari ikut nama
+- [x] Barang sama diimbas lagi → **tambah kuantiti pada baris sama**
+- [x] Tandaan resit dibatalkan: **BATAL** (Bahasa Melayu), bukan VOID. Teks
+      paparan mockup diselaraskan (sejarah, syif, resit); nama kelas/id CSS kekal
+- [x] Tanda `*` untuk barang bercukai pada resit — **setuju**. Beza harga
+      (`price_delta`) **negatif dibenarkan** (cth. Gred B −0.30)
+- [x] Import CSV: barcode/SKU yang sudah wujud → **kemas kini** nama, harga & kos
+      (lalai; pilihan "langkau" ada). Kategori baharu **dicipta automatik**. Kedua-duanya
+      **ditunjuk dalam pratonton** langkah Semak sebelum Import ditekan. Lajur `stok`
+      hanya untuk produk baharu; stok sedia ada tidak ditindih
+- [x] Kod pilihan/kumpulan **dijana dari label dan DIKUNCI** selepas dicipta —
+      `makeLineId()` bergantung padanya. Label boleh diubah
 
 > Skrin session lain dimockup pada permulaan session masing-masing.
 
@@ -349,6 +389,8 @@ HTML statik dalam `mockup/`, Bootstrap sahaja, data palsu. Buka di
 - [ ] Sahkan: fokus kembali ke medan imbas selepas setiap tindakan
 - [ ] Sahkan: produk **bervariasi** buka modal variasi, tidak terus masuk troli
 - [ ] Sahkan: barcode tidak dijumpai → toast ralat, fokus kekal
+- [ ] Sahkan: imbas barang sama dua kali → kuantiti baris sama jadi 2, bukan baris baharu
+      (produk bervariasi: baris sama hanya jika pilihan sama — `makeLineId()`)
 - [ ] Sahkan: **barcode sama boleh wujud dalam dua vendor** dan setiap vendor
       hanya jumpa produknya sendiri
 
@@ -401,7 +443,7 @@ baharu, tiada masalah popup blocker.
 - [ ] `cashier/js/print.js` — cetak melalui iframe tersembunyi
 - [ ] Luaskan `GetReceiptJob` — nama kedai, alamat, juruwang, kaunter, footer
       (dari `settings` vendor), **jenis pesanan, nombor meja / take-away**
-- [ ] Tandaan resit: **SALINAN** / **BATAL** / **PEMULANGAN**
+- [ ] Tandaan resit: **SALINAN** / **BATAL** / **PEMULANGAN** (BATAL, bukan VOID — keputusan Sufi 28 Nov 2026)
 - [ ] **Buang** blok `@media print` lama dari `css/style.css`
 - [ ] Dokumen langkah tetapan printer Windows
 
@@ -960,3 +1002,4 @@ dari rumah.**
 | 28 Nov 2026 | `Database::transaction()` boleh bersarang (job dalam job menyertai transaksi luar) | `CreateTransactionJob` kekal atomik sama ada dipanggil sendiri (Fasa 9) atau dalam jualan kaunter |
 | 28 Nov 2026 | `Setting\GetSettingsJob` dibina awal (Fasa 3), `SaveSettingsJob` kekal Fasa 13 | Troli perlu `tax_rate`, `discount_tax_mode`, had diskaun; resit perlu tetapan kedai |
 | 28 Nov 2026 | Tiada medan carian di skrin jualan Fasa 3; Void tidak dipapar di sejarah | Skop Fasa 4 (carian/imbas) dan Fasa 11 (void) |
+| 28 Nov 2026 | Mockup pusingan 3: mod runcit troli besar tanpa jubin; tandaan BATAL bukan VOID; kod pilihan dikunci (jawapan pertama Sufi — jubin, VOID, kod tidak dikunci — ditarik balik hari sama) | Sufi memilih cadangan penyelaras |

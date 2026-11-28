@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KedaiPOS — Resit termal &amp; tandaan</title>
+<link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../../vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../css/theme.css">
+<link rel="stylesheet" href="../../css/receipt.css">
+</head>
+<body>
+
+<main class="container-xxl py-5">
+  <div class="d-flex align-items-center gap-2 mb-4">
+    <a href="../index.html" class="kp-brand">KedaiPOS</a>
+    <span class="kp-mockup-tag">Mockup pusingan 3</span>
+  </div>
+  <h1 class="h2 fw-bold mb-1">Resit termal &amp; tandaan</h1>
+  <p class="text-body-secondary mb-4">
+    Fasa 5. Resit dicetak dari halaman berasingan tanpa Bootstrap, dibaca dari pangkalan data,
+    jadi resit asal dan cetakan semula sentiasa sama. Lebar ikut <code>paper_width</code>:
+    tindihan kedai dahulu, kemudian lalai vendor.
+  </p>
+
+  <div class="row g-3 mb-5">
+    <div class="col-md-4">
+      <div class="kp-panel p-3 h-100">
+        <div class="small text-body-secondary mb-1">Lebar ikut tetapan</div>
+        <div class="d-flex justify-content-between small py-1"><span>Kedai Runcit Maju Jaya (lalai vendor)</span><span class="fw-bold">58mm</span></div>
+        <div class="d-flex justify-content-between small py-1"><span>Selera Kampung, Bangi (lalai vendor)</span><span class="fw-bold">58mm</span></div>
+        <div class="d-flex justify-content-between small py-1"><span>Selera Kampung, Kajang (tindih)</span><span class="fw-bold">80mm</span></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="kp-panel p-3 h-100">
+        <div class="small text-body-secondary mb-1">Emoji dibuang dari resit bercetak</div>
+        <div class="d-flex justify-content-between small py-1"><span>Skrin juruwang</span><span class="kp-code">&#x1F35B; Nasi Lemak</span></div>
+        <div class="d-flex justify-content-between small py-1"><span>Resit</span><span class="kp-code">Nasi Lemak</span></div>
+        <div class="small text-body-secondary mt-1">Tiada ruang di depan; nama emoji sahaja tidak tinggal baris kosong.</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="kp-panel p-3 h-100">
+        <div class="small text-body-secondary mb-1">Halaman cetak sebenar (tanpa Bootstrap)</div>
+        <a href="../print/receipt-58.html" class="d-block small py-1"><i class="fa-solid fa-print fa-fw"></i>print/receipt.php, 58mm</a>
+        <a href="../print/receipt-80.html" class="d-block small py-1"><i class="fa-solid fa-print fa-fw"></i>print/receipt.php, 80mm</a>
+        <div class="small text-body-secondary mt-1">Dimuat dalam iframe tersembunyi; skrin POS tidak berkelip.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-5 justify-content-center align-items-start">
+
+    <!-- 1. Asal 58mm, runcit -->
+    <div class="col-auto">
+      <div class="d-flex justify-content-between align-items-baseline gap-3 mb-3">
+        <span class="fw-bold">Asal, 58mm</span>
+        <span class="small text-body-secondary">Kedai runcit</span>
+      </div>
+      <div class="kp-receipt kp-receipt-58 kp-receipt-paper">
+        <div class="kp-receipt-shop">Kedai Runcit Maju Jaya</div>
+        <div class="kp-receipt-center">Kedai Utama<br>No 3, Jalan SK 5/2<br>43300 Seri Kembangan<br>Tel 03-8941 2200</div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>No. Resit</span><span>K1-0128</span></div>
+        <div class="kp-receipt-row"><span>Tarikh</span><span>28/11/2026 10:14</span></div>
+        <div class="kp-receipt-row"><span>Juruwang</span><span>Siti</span></div>
+        <div class="kp-receipt-row"><span>Kaunter</span><span>Kaunter 1</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>Gula Pasir Halus 1kg x2</span><span>5.70</span></div>
+        <div class="kp-receipt-row"><span>Telur Ayam x1</span><span>13.50</span></div>
+        <div class="kp-receipt-sub">Gred A, 30 biji (sepapan)</div>
+        <div class="kp-receipt-row"><span>Roti Putih Sandwic x1</span><span>3.90</span></div>
+        <div class="kp-receipt-row"><span>Sabun Basuh Serbuk 2kg x1 *</span><span>16.90</span></div>
+        <div class="kp-receipt-row kp-receipt-sub"><span>Hujung Bulan</span><span>-1.00</span></div>
+        <div class="kp-receipt-row"><span>Minyak Masak 2kg x1</span><span>12.50</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>Subjumlah</span><span>52.50</span></div>
+        <div class="kp-receipt-row"><span>Diskaun</span><span>-1.00</span></div>
+        <div class="kp-receipt-row"><span>SST 6% (*)</span><span>0.95</span></div>
+        <div class="kp-receipt-row kp-receipt-total"><span>JUMLAH</span><span>52.45</span></div>
+        <div class="kp-receipt-row"><span>Tunai</span><span>60.00</span></div>
+        <div class="kp-receipt-row"><span>Baki</span><span>7.55</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-center">* barang bercukai<br>Terima kasih, datang lagi</div>
+      </div>
+    </div>
+
+    <!-- 2. Asal 80mm, dine-in, kes terburuk balutan -->
+    <div class="col-auto">
+      <div class="d-flex justify-content-between align-items-baseline gap-3 mb-3">
+        <span class="fw-bold">Asal, 80mm</span>
+        <span class="small text-body-secondary">Dine-in, variasi panjang membalut</span>
+      </div>
+      <div class="kp-receipt kp-receipt-80 kp-receipt-paper">
+        <div class="kp-receipt-shop">Restoran Selera Kampung</div>
+        <div class="kp-receipt-center">Cawangan Kajang<br>No 8, Jalan Reko, 43000 Kajang, Selangor<br>Tel 03-8737 5566</div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>No. Resit</span><span>K2-0057</span></div>
+        <div class="kp-receipt-row"><span>Tarikh</span><span>28/11/2026 13:02</span></div>
+        <div class="kp-receipt-row"><span>Juruwang</span><span>Mei Ling</span></div>
+        <div class="kp-receipt-row"><span>Kaunter</span><span>Kaunter 2</span></div>
+        <div class="kp-receipt-row"><span>Jenis</span><span>Dine-in - Meja 5</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>Nasi Lemak x2</span><span>18.60</span></div>
+        <div class="kp-receipt-sub">Rendang daging, Extra pedas, Telur mata, Sambal extra</div>
+        <div class="kp-receipt-row"><span>Teh Tarik x1</span><span>3.00</span></div>
+        <div class="kp-receipt-sub">Besar, Ais</div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>Subjumlah</span><span>21.60</span></div>
+        <div class="kp-receipt-row"><span>Cukai (6%)</span><span>1.30</span></div>
+        <div class="kp-receipt-row"><span>Caj Perkhidmatan</span><span>0.00</span></div>
+        <div class="kp-receipt-row"><span>Diskaun</span><span>-0.00</span></div>
+        <div class="kp-receipt-row kp-receipt-total"><span>JUMLAH</span><span>22.90</span></div>
+        <div class="kp-receipt-row"><span>Tunai</span><span>25.00</span></div>
+        <div class="kp-receipt-row"><span>Baki</span><span>2.10</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-center">Terima kasih, datang lagi</div>
+      </div>
+    </div>
+
+    <!-- 3. SALINAN: cetak semula — keperluan audit -->
+    <div class="col-auto">
+      <div class="d-flex justify-content-between align-items-baseline gap-3 mb-3">
+        <span class="fw-bold">Cetak semula</span>
+        <span class="small text-body-secondary">SALINAN, 58mm</span>
+      </div>
+      <div class="kp-receipt kp-receipt-58 kp-receipt-paper">
+        <div class="kp-receipt-shop">Kedai Runcit Maju Jaya</div>
+        <div class="kp-receipt-center">Kedai Utama</div>
+        <div class="kp-receipt-mark">SALINAN</div>
+        <div class="kp-receipt-row"><span>No. Resit</span><span>K1-0126</span></div>
+        <div class="kp-receipt-row"><span>Tarikh</span><span>28/11/2026 09:51</span></div>
+        <div class="kp-receipt-row"><span>Juruwang</span><span>Siti</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>Beras Super Tempatan 5kg x1</span><span>13.00</span></div>
+        <div class="kp-receipt-row"><span>Air Mineral 1.5L x6</span><span>9.60</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row kp-receipt-total"><span>JUMLAH</span><span>22.60</span></div>
+        <div class="kp-receipt-row"><span>DuitNow QR</span><span>22.60</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-note">Dicetak semula 28/11/2026 10:20<br>oleh Siti, Kaunter 1</div>
+        <div class="kp-receipt-mark">SALINAN</div>
+      </div>
+    </div>
+
+    <!-- 4. BATAL: resit dibatalkan dicetak semula (keputusan Sufi: BATAL, bukan VOID) -->
+    <div class="col-auto">
+      <div class="d-flex justify-content-between align-items-baseline gap-3 mb-3">
+        <span class="fw-bold">Dibatalkan</span>
+        <span class="small text-body-secondary">BATAL, 58mm</span>
+      </div>
+      <div class="kp-receipt kp-receipt-58 kp-receipt-paper">
+        <div class="kp-receipt-shop">Kedai Runcit Maju Jaya</div>
+        <div class="kp-receipt-center">Kedai Utama</div>
+        <div class="kp-receipt-mark">BATAL</div>
+        <div class="kp-receipt-row"><span>No. Resit</span><span>K1-0125</span></div>
+        <div class="kp-receipt-row"><span>Tarikh</span><span>28/11/2026 09:44</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>Serbuk Koko 1.5kg x1</span><span>32.90</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row kp-receipt-total"><span>JUMLAH</span><span>32.90</span></div>
+        <hr class="kp-receipt-rule">
+        <div>Dibatalkan 09:46 oleh Siti</div>
+        <div>Sebab: Salah imbas barang</div>
+        <div class="kp-receipt-note mt-2">BUKAN RESIT JUALAN</div>
+      </div>
+    </div>
+
+    <!-- 5. PEMULANGAN: refund (aliran penuh di Fasa 11) -->
+    <div class="col-auto">
+      <div class="d-flex justify-content-between align-items-baseline gap-3 mb-3">
+        <span class="fw-bold">Pemulangan</span>
+        <span class="small text-body-secondary">PEMULANGAN, 58mm</span>
+      </div>
+      <div class="kp-receipt kp-receipt-58 kp-receipt-paper">
+        <div class="kp-receipt-shop">Kedai Runcit Maju Jaya</div>
+        <div class="kp-receipt-center">Kedai Utama</div>
+        <div class="kp-receipt-mark">PEMULANGAN</div>
+        <div class="kp-receipt-row"><span>No. Resit</span><span>K1-0131</span></div>
+        <div class="kp-receipt-row"><span>Resit asal</span><span>K1-0119</span></div>
+        <div class="kp-receipt-row"><span>Tarikh</span><span>28/11/2026 11:05</span></div>
+        <div class="kp-receipt-row"><span>Juruwang</span><span>Siti</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row"><span>Minyak Masak 2kg x1</span><span>-12.50</span></div>
+        <hr class="kp-receipt-rule">
+        <div class="kp-receipt-row kp-receipt-total"><span>DIPULANGKAN</span><span>12.50</span></div>
+        <div class="kp-receipt-row"><span>Tunai</span><span>12.50</span></div>
+        <hr class="kp-receipt-rule">
+        <div>Sebab: Botol bocor</div>
+        <div>Diluluskan: Encik Rahman</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Langkah pemasangan pencetak — dokumen Fasa 5, bukan pepijat kod -->
+  <section class="kp-panel p-4 mt-5">
+    <h2 class="h5 fw-bold mb-3"><i class="fa-solid fa-screwdriver-wrench me-2"></i>Tetapan pencetak Windows, sekali bagi setiap kaunter</h2>
+    <ol class="mb-0">
+      <li class="mb-2"><strong>Printer Properties</strong> → Preferences → saiz kertas <strong>58mm</strong> (atau 80mm), sama dengan tetapan kedai.</li>
+      <li class="mb-2">Dialog cetak Chrome → More settings → <strong>Margins: None</strong>, nyahtanda <strong>Headers and footers</strong>.</li>
+      <li>Mesin kaunter sebenar: pintasan Chrome dengan <code>--kiosk-printing</code> supaya resit terus keluar tanpa dialog.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

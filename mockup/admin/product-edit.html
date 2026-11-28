@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KedaiPOS — Sunting produk</title>
+<link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../../vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+<!-- Fasa 6 — admin/products.php?id=… (sunting) / tanpa id (tambah).
+     id produk vendor lain → product-missing.html, bukan data.
+     Contoh ralat: barcode sudah digunakan produk LAIN dalam vendor sama
+     (UNIQUE(vendor_id, barcode) — vendor lain boleh guna barcode sama). -->
+
+<div class="d-flex min-vh-100">
+
+  <!-- SIDEBAR: modul Meja tersembunyi — KEDAI01 runcit, pelan Asas -->
+  <div class="kp-side-wrap flex-shrink-0">
+  <aside class="offcanvas-lg offcanvas-start kp-side h-100" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header">
+      <span class="kp-brand">KedaiPOS</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column px-3 pb-3">
+      <div class="d-none d-lg-flex align-items-center gap-2 px-2 pt-4 pb-3">
+        <span class="kp-brand">KedaiPOS</span>
+        <span class="kp-mockup-tag">Mockup</span>
+      </div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-pie fa-fw"></i>Ringkasan hari ini</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-chart-line fa-fw"></i>Laporan</a>
+      </nav>
+      <div class="kp-side-group">Jualan</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link active" href="products.html" aria-current="page"><i class="fa-solid fa-box fa-fw"></i>Produk</a>
+        <a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group fa-fw"></i>Kategori</a>
+        <a class="nav-link" href="variations.html"><i class="fa-solid fa-sliders fa-fw"></i>Pilihan &amp; variasi</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-tags fa-fw"></i>Promosi</a>
+      </nav>
+      <div class="kp-side-group">Operasi</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked fa-fw"></i>Stok</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-receipt fa-fw"></i>Transaksi</a>
+      </nav>
+      <div class="kp-side-group">Kedai</div>
+      <nav class="nav nav-pills flex-column">
+        <a class="nav-link" href="#"><i class="fa-solid fa-users fa-fw"></i>Kakitangan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-cash-register fa-fw"></i>Kaunter &amp; peranti</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-gear fa-fw"></i>Tetapan</a>
+        <a class="nav-link" href="#"><i class="fa-solid fa-credit-card fa-fw"></i>Langganan</a>
+      </nav>
+    </div>
+  </aside>
+  </div>
+
+  <div class="flex-grow-1 min-w-0">
+
+    <header class="d-flex align-items-center gap-2 px-3 px-lg-5 pt-4 pb-2">
+      <button class="btn btn-light kp-btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <span class="kp-chip"><i class="fa-solid fa-store"></i>Kedai Runcit Maju Jaya, Kedai Utama</span>
+      <div class="ms-auto dropdown">
+        <button class="btn btn-light kp-pill dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-regular fa-user"></i>Puan Rosnah
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#"><i class="fa-regular fa-id-card fa-fw"></i>Profil</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa-solid fa-language fa-fw"></i>Bahasa: Melayu</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-arrow-right-from-bracket fa-fw"></i>Log keluar</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="px-3 px-lg-5 pb-5">
+      <nav aria-label="breadcrumb" class="mt-2">
+        <ol class="breadcrumb small mb-2">
+          <li class="breadcrumb-item"><a href="products.html">Produk</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Minyak Masak 2kg</li>
+        </ol>
+      </nav>
+      <div class="d-flex flex-wrap align-items-end gap-3 mb-4">
+        <div class="me-auto">
+          <h1 class="h2 fw-bold mb-1">Minyak Masak 2kg</h1>
+          <p class="text-body-secondary mb-0">Dikemas kini 27 Nov 2026, 4:12 petang oleh Puan Rosnah</p>
+        </div>
+      </div>
+
+      <div class="alert alert-danger d-flex gap-2 align-items-start" role="alert">
+        <i class="fa-solid fa-circle-exclamation mt-1"></i>
+        <div><strong>Produk belum disimpan.</strong> Betulkan 1 medan di bawah.</div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-8 d-flex flex-column gap-4">
+
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-3">Maklumat asas</h2>
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="pName" class="form-label">Nama produk</label>
+                <input type="text" class="form-control" id="pName" value="Minyak Masak 2kg">
+              </div>
+              <div class="col-md-4">
+                <label for="pIcon" class="form-label">Ikon (emoji, pilihan)</label>
+                <input type="text" class="form-control" id="pIcon" placeholder="Contoh: satu emoji">
+                <div class="form-text">Dipapar jika tiada gambar. Tidak dicetak pada resit.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="pCat" class="form-label">Kategori</label>
+                <select class="form-select" id="pCat">
+                  <option selected>Barang kering</option>
+                  <option>Minuman</option>
+                  <option>Sarapan</option>
+                  <option>Kebersihan</option>
+                  <option>Segar</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="pUnit" class="form-label">Unit</label>
+                <select class="form-select" id="pUnit">
+                  <option>pcs</option>
+                  <option>kg</option>
+                  <option selected>botol</option>
+                  <option>bungkus</option>
+                  <option>tin</option>
+                  <option>kotak</option>
+                  <option>pek</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-1">Kod</h2>
+            <p class="small text-body-secondary mb-3">Klik medan barcode, kemudian imbas barang dengan pengimbas USB.</p>
+            <div class="row g-3">
+              <div class="col-md-7">
+                <label for="pBarcode" class="form-label">Barcode</label>
+                <div class="input-group has-validation kp-input-group">
+                  <span class="input-group-text bg-white"><i class="fa-solid fa-barcode"></i></span>
+                  <input type="text" class="form-control is-invalid kp-num" id="pBarcode" value="9556041600011" aria-describedby="pBarcodeErr">
+                  <div class="invalid-feedback" id="pBarcodeErr">Barcode ini sudah digunakan oleh <a href="#">Gula Pasir Halus 1kg</a>.</div>
+                </div>
+              </div>
+              <div class="col-md-5">
+                <label for="pSku" class="form-label">SKU</label>
+                <input type="text" class="form-control kp-num" id="pSku" value="MYK-002">
+              </div>
+            </div>
+          </section>
+
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-3">Harga &amp; cukai</h2>
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label for="pPrice" class="form-label">Harga jual lalai (RM)</label>
+                <input type="text" class="form-control kp-num" id="pPrice" inputmode="decimal" value="12.50">
+              </div>
+              <div class="col-md-4">
+                <label for="pCost" class="form-label">Harga kos (RM)</label>
+                <input type="text" class="form-control kp-num" id="pCost" inputmode="decimal" value="11.20">
+              </div>
+              <div class="col-md-4">
+                <div class="kp-change px-3 py-2">
+                  <div class="small">Untung seunit</div>
+                  <div class="fw-bold kp-num">RM 1.30 <span class="fw-normal">(10.4%)</span></div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="pTaxExempt" checked>
+                  <label class="form-check-label ms-2" for="pTaxExempt">Dikecualikan cukai</label>
+                </div>
+                <div class="form-text">Barang asas seperti beras, gula dan minyak masak biasanya tidak dikenakan SST.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Satu baris setiap kedai vendor (product_outlets). Kosong = guna harga lalai -->
+          <section class="kp-panel">
+            <div class="p-4 pb-2">
+              <h2 class="h5 fw-bold mb-1">Harga &amp; stok setiap kedai</h2>
+              <p class="small text-body-secondary mb-0">Kosongkan harga untuk guna harga lalai. Stok minimum menentukan amaran stok rendah di dashboard.</p>
+            </div>
+            <div class="table-responsive">
+              <table class="table kp-table-clean align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Kedai</th>
+                    <th>Harga tindih (RM)</th>
+                    <th>Stok</th>
+                    <th>Stok minimum</th>
+                    <th class="text-end">Dijual di kedai ini</th>
+                  </tr>
+                </thead>
+                <tbody class="kp-num">
+                  <tr>
+                    <td class="fw-semibold">Kedai Utama<div class="small text-body-secondary fw-normal">Seri Kembangan</div></td>
+                    <td><input type="text" class="form-control form-control-sm kp-input-narrow" inputmode="decimal" placeholder="12.50" aria-label="Harga tindih Kedai Utama"></td>
+                    <td><span class="kp-tag kp-tag-low">6 botol</span><div class="small mt-1"><a href="#">Terima stok</a></div></td>
+                    <td><input type="text" class="form-control form-control-sm kp-input-narrow" inputmode="numeric" value="10" aria-label="Stok minimum Kedai Utama"></td>
+                    <td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Dijual di Kedai Utama"></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="small text-body-secondary px-4 py-3 border-top">Stok diubah melalui <strong>Terima stok</strong> atau pelarasan (Fasa 11), bukan ditaip di sini, supaya setiap perubahan ada rekod.</div>
+          </section>
+        </div>
+
+        <div class="col-xl-4 d-flex flex-column gap-4">
+          <!-- Gambar: JPG/PNG/WEBP, maks 2MB, disahkan finfo. Rantai jatuh balik PELAN.md 11 -->
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-3">Gambar</h2>
+            <div class="kp-dropzone p-3 text-center">
+              <div class="kp-dropzone-preview mb-3"><i class="fa-solid fa-bottle-droplet"></i></div>
+              <label for="pImage" class="btn btn-light btn-sm"><i class="fa-solid fa-upload"></i>Pilih gambar</label>
+              <input type="file" class="d-none" id="pImage" accept="image/jpeg,image/png,image/webp">
+              <div class="small text-body-secondary mt-2">JPG, PNG atau WEBP. Maksimum 2MB.<br>Seret gambar ke sini.</div>
+            </div>
+            <ol class="small text-body-secondary mt-3 mb-0 ps-3">
+              <li>Gambar dimuat naik</li>
+              <li>Jika tiada, ikon emoji</li>
+              <li>Jika tiada, gambar lalai kelabu</li>
+            </ol>
+          </section>
+
+          <section class="kp-panel p-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h2 class="h5 fw-bold mb-0">Pilihan &amp; variasi</h2>
+              <span class="kp-tag kp-tag-off">Tiada</span>
+            </div>
+            <p class="small text-body-secondary">Contoh: gred, saiz atau perisa. Produk dengan pilihan akan membuka tetingkap pilihan walaupun diimbas.</p>
+            <a href="variations.html" class="btn btn-light btn-sm"><i class="fa-solid fa-sliders"></i>Urus pilihan</a>
+          </section>
+
+          <section class="kp-panel p-4">
+            <h2 class="h5 fw-bold mb-3">Status</h2>
+            <div class="form-check form-switch mb-1">
+              <input class="form-check-input" type="checkbox" role="switch" id="pActive" checked>
+              <label class="form-check-label ms-2" for="pActive">Aktif</label>
+            </div>
+            <div class="form-text">Produk tidak aktif hilang dari skrin juruwang di semua kedai tetapi kekal dalam laporan.</div>
+          </section>
+        </div>
+      </div>
+
+      <div class="sticky-bottom bg-white border-top d-flex flex-wrap gap-2 justify-content-end py-3 px-3 mt-4 rounded-top-4">
+        <button class="btn btn-light text-danger me-auto"><i class="fa-regular fa-trash-can"></i>Nyahaktif &amp; arkib</button>
+        <a href="products.html" class="btn btn-light">Batal</a>
+        <button class="btn btn-primary"><i class="fa-solid fa-check"></i>Simpan produk</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

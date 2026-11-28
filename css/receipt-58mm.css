@@ -1,0 +1,40 @@
+/* =========================================================
+   KedaiPOS — halaman cetak resit 58mm (print/receipt.php)
+   Dimuatkan SENDIRIAN: tiada Bootstrap, tiada theme.css.
+   print/receipt.php pilih SATU fail ikut paper_width
+   (tindihan kedai dahulu, kemudian lalai vendor; selain 58/80 → 58).
+   Hitam sahaja — pencetak terma monokrom.
+   ========================================================= */
+
+@page { size: 58mm auto; margin: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+
+body {
+  width: 58mm;
+  padding: 2mm 2.5mm;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 9pt;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; /* nama panjang membalut, tidak terpotong */
+}
+
+.r-shop { font-weight: 700; font-size: 1.2em; text-align: center; }
+.r-center { text-align: center; }
+.r-rule { border: 0; border-top: 1px dashed #000; margin: .5em 0; }
+.r-row { display: flex; justify-content: space-between; gap: 1ch; }
+.r-row > :first-child { min-width: 0; }
+.r-row > :last-child { flex-shrink: 0; text-align: right; white-space: nowrap; }
+.r-sub { padding-left: 2ch; }
+.r-total { font-weight: 700; font-size: 1.3em; }
+.r-mark { text-align: center; font-weight: 700; font-size: 1.3em; letter-spacing: .15em; border: 2px solid #000; margin: .4em 0; }
+.r-gap { height: 4mm; } /* ruang koyak di hujung, bukan kertas kosong panjang */
+
+/* Pratonton di skrin sahaja (halaman sebenar dimuat dalam iframe tersembunyi) */
+@media screen {
+  html { background: #E9ECE8; }
+  body { margin: 24px auto; box-shadow: 0 12px 32px rgba(14, 51, 38, .14); }
+}

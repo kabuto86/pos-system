@@ -30,9 +30,9 @@
       </nav>
       <div class="kp-side-group">Jualan</div>
       <nav class="nav nav-pills flex-column">
-        <a class="nav-link" href="#"><i class="fa-solid fa-box fa-fw"></i>Produk</a>
-        <a class="nav-link" href="#"><i class="fa-solid fa-layer-group fa-fw"></i>Kategori</a>
-        <a class="nav-link" href="#"><i class="fa-solid fa-sliders fa-fw"></i>Pilihan &amp; variasi</a>
+        <a class="nav-link" href="products.html"><i class="fa-solid fa-box fa-fw"></i>Produk</a>
+        <a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group fa-fw"></i>Kategori</a>
+        <a class="nav-link" href="variations.html"><i class="fa-solid fa-sliders fa-fw"></i>Pilihan &amp; variasi</a>
         <a class="nav-link" href="#"><i class="fa-solid fa-tags fa-fw"></i>Promosi</a>
       </nav>
       <div class="kp-side-group">Operasi</div>
@@ -175,10 +175,12 @@
               <span class="badge rounded-pill text-bg-danger">4</span>
             </div>
             <ul class="list-unstyled mb-3 small">
-              <li class="d-flex justify-content-between py-1"><span>Kuih Keria</span><span class="text-danger fw-semibold">tinggal 3</span></li>
-              <li class="d-flex justify-content-between py-1"><span>Kek Lapis Sarawak</span><span class="text-danger fw-semibold">habis</span></li>
-              <li class="d-flex justify-content-between py-1"><span>Air Kotak Laici</span><span class="text-danger fw-semibold">tinggal 6</span></li>
+              <!-- Fasa 6: ambang = product_outlets.min_stock kedai ini, bukan nombor tetap -->
+              <li class="d-flex justify-content-between py-1"><span>Kuih Keria</span><span><span class="text-danger fw-semibold">tinggal 3</span> <span class="text-body-secondary">/ min 10</span></span></li>
+              <li class="d-flex justify-content-between py-1"><span>Kek Lapis Sarawak</span><span><span class="text-danger fw-semibold">habis</span> <span class="text-body-secondary">/ min 4</span></span></li>
+              <li class="d-flex justify-content-between py-1"><span>Air Kotak Laici</span><span><span class="text-danger fw-semibold">tinggal 6</span> <span class="text-body-secondary">/ min 24</span></span></li>
             </ul>
+            <a href="products.html" class="btn btn-light btn-sm"><i class="fa-solid fa-boxes-stacked"></i>Lihat semua</a>
             <a href="#" class="btn btn-light btn-sm"><i class="fa-solid fa-truck-ramp-box"></i>Terima stok</a>
           </section>
 

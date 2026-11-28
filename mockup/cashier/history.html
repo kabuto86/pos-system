@@ -40,7 +40,7 @@
           <input type="radio" class="btn-check" name="txnFilter" id="tfPaid">
           <label class="btn" for="tfPaid">Dibayar</label>
           <input type="radio" class="btn-check" name="txnFilter" id="tfVoid">
-          <label class="btn" for="tfVoid">Void</label>
+          <label class="btn" for="tfVoid">Batal</label>
         </div>
       </div>
 
@@ -85,7 +85,7 @@
                 <td class="d-none d-md-table-cell">Take away 007, 2 item</td>
                 <td class="d-none d-sm-table-cell">Tunai</td>
                 <td class="text-end fw-bold kp-txn-total">12.19</td>
-                <td class="text-end"><span class="kp-tag kp-tag-void">Void</span></td>
+                <td class="text-end"><span class="kp-tag kp-tag-void">Batal</span></td>
               </tr>
               <tr class="kp-txn-row">
                 <td class="fw-bold">K1-0039</td>
@@ -166,7 +166,7 @@
       </div>
 
       <div class="px-4 pb-4 pt-3 border-top flex-shrink-0">
-        <button class="btn btn-light w-100 text-danger" data-bs-toggle="modal" data-bs-target="#voidModal"><i class="fa-solid fa-ban"></i>Void resit ini</button>
+        <button class="btn btn-light w-100 text-danger" data-bs-toggle="modal" data-bs-target="#voidModal"><i class="fa-solid fa-ban"></i>Batalkan resit ini</button>
       </div>
     </aside>
   </div>
@@ -178,7 +178,7 @@
     <div class="modal-content p-2">
       <div class="modal-header border-0">
         <div>
-          <h2 class="h5 fw-bold mb-0" id="voidTitle">Void resit K1-0042?</h2>
+          <h2 class="h5 fw-bold mb-0" id="voidTitle">Batalkan resit K1-0042?</h2>
           <div class="small text-body-secondary kp-num">RM 28.62, tunai, 1:42 ptg</div>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
@@ -186,7 +186,7 @@
       <div class="modal-body pt-0">
         <div class="kp-notice d-flex gap-2 small px-3 py-2 mb-3">
           <i class="fa-solid fa-circle-info mt-1"></i>
-          <span>Stok untuk 3 item dipulangkan. Pulangkan RM 28.62 tunai kepada pelanggan dari laci. Resit kekal dalam rekod dengan cap VOID.</span>
+          <span>Stok untuk 3 item dipulangkan. Pulangkan RM 28.62 tunai kepada pelanggan dari laci. Resit kekal dalam rekod dengan cap BATAL.</span>
         </div>
         <label for="voidReason" class="form-label">Sebab</label>
         <select class="form-select mb-3" id="voidReason">
@@ -200,7 +200,7 @@
       </div>
       <div class="modal-footer border-0">
         <button class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-        <button class="btn btn-danger">Void resit</button>
+        <button class="btn btn-danger">Batalkan resit</button>
       </div>
     </div>
   </div>
